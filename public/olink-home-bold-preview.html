@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O-Link — 首页预览（对齐 Wix Criminal Law Bold 布局）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --black: #000000;
+        --near: #0a0a0a;
+        --muted: #b8bcc4;
+        --white: #ffffff;
+        --line: rgba(255, 255, 255, 0.14);
+        --accent: #c9a962;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Montserrat, system-ui, sans-serif;
+        font-weight: 400;
+        background: var(--black);
+        color: var(--white);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ——— Skip ——— */
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        padding: 0.6rem 1rem;
+        background: var(--accent);
+        color: #000;
+        z-index: 2000;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+      }
+
+      /* ——— Header（透明叠在 Hero 上 → 滚动后实黑）——— */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem clamp(1rem, 4vw, 3rem);
+        transition:
+          background 0.45s var(--ease-out),
+          padding 0.35s var(--ease-out),
+          border-color 0.35s;
+        border-bottom: 1px solid transparent;
+      }
+
+      .site-header.is-solid {
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom-color: var(--line);
+        padding-top: 0.85rem;
+        padding-bottom: 0.85rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        border: 2px solid var(--white);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .brand-mark svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .brand-text {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        line-height: 1.35;
+        text-transform: uppercase;
+      }
+
+      .nav-desktop {
+        display: none;
+        align-items: center;
+        gap: 2.25rem;
+      }
+
+      @media (min-width: 1100px) {
+        .nav-desktop {
+          display: flex;
+        }
+        .burger {
+          display: none;
+        }
+      }
+
+      .nav-desktop a {
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        position: relative;
+        padding: 0.35rem 0;
+        transition: color 0.25s;
+      }
+
+      .nav-desktop a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 1px;
+        width: 0;
+        background: var(--white);
+        transition: width 0.35s var(--ease-out);
+      }
+
+      .nav-desktop a:hover {
+        color: var(--white);
+      }
+
+      .nav-desktop a:hover::after {
+        width: 100%;
+      }
+
+      .burger {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        background: transparent;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        gap: 6px;
+      }
+
+      .burger span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--white);
+        transition: transform 0.3s var(--ease-out), opacity 0.25s;
+      }
+
+      .burger.is-open span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .burger.is-open span:nth-child(2) {
+        opacity: 0;
+      }
+      .burger.is-open span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      /* Mobile overlay nav */
+      .drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(0, 0, 0, 0.96);
+        padding: 6rem 2rem 2rem;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition:
+          transform 0.55s var(--ease-out),
+          opacity 0.45s;
+        pointer-events: none;
+      }
+
+      .drawer.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer nav {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .drawer a {
+        font-size: 1.65rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.4s var(--ease-out),
+          transform 0.45s var(--ease-out);
+      }
+
+      .drawer.is-open a {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .drawer.is-open a:nth-child(1) {
+        transition-delay: 0.05s;
+      }
+      .drawer.is-open a:nth-child(2) {
+        transition-delay: 0.1s;
+      }
+      .drawer.is-open a:nth-child(3) {
+        transition-delay: 0.15s;
+      }
+      .drawer.is-open a:nth-child(4) {
+        transition-delay: 0.2s;
+      }
+      .drawer.is-open a:nth-child(5) {
+        transition-delay: 0.25s;
+      }
+
+      /* ——— Hero（全屏人像 + 居中字 + Ken Burns）——— */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: clamp(6rem, 18vh, 9rem) clamp(1rem, 5vw, 4rem) clamp(2.5rem, 8vh, 4rem);
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        transform: scale(1);
+        animation: kenBurns 32s ease-in-out infinite alternate;
+      }
+
+      @keyframes kenBurns {
+        to {
+          transform: scale(1.09);
+        }
+      }
+
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.35) 0%,
+            rgba(0, 0, 0, 0.45) 38%,
+            rgba(0, 0, 0, 0.72) 85%,
+            rgba(0, 0, 0, 0.92) 100%
+          ),
+          radial-gradient(ellipse 90% 70% at 50% 35%, rgba(0, 0, 0, 0.25), transparent);
+        z-index: 1;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+      }
+
+      .hero-h1 {
+        margin: 0 0 clamp(1.5rem, 4vw, 2.25rem);
+        font-size: clamp(2.15rem, 5.8vw, 3.85rem);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-h1 span {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(36px);
+        animation: heroLine 1s var(--ease-out) forwards;
+      }
+
+      .hero-h1 span:nth-child(1) {
+        animation-delay: 0.12s;
+      }
+      .hero-h1 span:nth-child(2) {
+        animation-delay: 0.28s;
+      }
+      .hero-h1 span:nth-child(3) {
+        animation-delay: 0.44s;
+      }
+
+      @keyframes heroLine {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-lead {
+        margin: 0 auto clamp(2rem, 5vw, 2.75rem);
+        max-width: 52rem;
+        font-size: clamp(0.62rem, 1.35vw, 0.76rem);
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        line-height: 1.85;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.92);
+        opacity: 0;
+        transform: translateY(22px);
+        animation: fadeUp 0.9s var(--ease-out) 0.55s forwards;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        opacity: 0;
+        animation: fadeUp 0.85s var(--ease-out) 0.85s forwards;
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 220px;
+        padding: 1rem 1.75rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        color: var(--white);
+        background: rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(6px);
+        cursor: pointer;
+        transition:
+          background 0.35s,
+          color 0.35s,
+          border-color 0.35s,
+          transform 0.35s var(--ease-out);
+      }
+
+      .btn-outline:hover {
+        background: var(--white);
+        color: #000;
+        border-color: var(--white);
+        transform: translateY(-3px);
+      }
+
+      /* ——— Intro strip（Read More 横条感）——— */
+      .intro-strip {
+        display: flex;
+        justify-content: center;
+        padding: 2.5rem clamp(1rem, 4vw, 3rem);
+        border-bottom: 1px solid var(--line);
+        background: var(--near);
+      }
+
+      .intro-strip a {
+        font-size: 0.68rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+        padding-bottom: 0.35rem;
+        transition:
+          border-color 0.25s,
+          letter-spacing 0.45s var(--ease-out);
+      }
+
+      .intro-strip a:hover {
+        border-color: var(--white);
+        letter-spacing: 0.38em;
+      }
+
+      /* ——— Section utilities ——— */
+      section {
+        padding: clamp(4.5rem, 11vw, 8.5rem) clamp(1rem, 5vw, 4rem);
+      }
+
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+
+      /* Scroll reveal */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(48px);
+        transition:
+          opacity 0.9s var(--ease-out),
+          transform 1s var(--ease-out);
+      }
+
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      [data-reveal-delay="1"] {
+        transition-delay: 0.08s;
+      }
+      [data-reveal-delay="2"] {
+        transition-delay: 0.16s;
+      }
+      [data-reveal-delay="3"] {
+        transition-delay: 0.24s;
+      }
+
+      /* ——— Mastery：左标题 + 右四组竖线分隔（对齐 Bold 模板层级）——— */
+      .spectrum {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .spectrum-grid {
+        display: grid;
+        gap: clamp(2.5rem, 6vw, 4rem);
+      }
+
+      @media (min-width: 960px) {
+        .spectrum-grid {
+          grid-template-columns: minmax(240px, 0.95fr) minmax(0, 1.35fr);
+          align-items: start;
+          gap: 4rem;
+        }
+      }
+
+      .spectrum-head h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .spectrum-head p {
+        margin: 0;
+        font-size: 0.98rem;
+        color: var(--muted);
+        max-width: 28rem;
+      }
+
+      .practice-rows {
+        border-top: 1px solid var(--line);
+      }
+
+      .practice-row {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: clamp(1rem, 3vw, 2rem);
+        padding: clamp(1.75rem, 3vw, 2.25rem) 0;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+        transition: background 0.35s;
+      }
+
+      .practice-row:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .practice-num {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 300;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.28);
+        line-height: 1;
+      }
+
+      .practice-row h3 {
+        margin: 0;
+        font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      /* ——— Method：居中叙事 + 横向分割线 ——— */
+      .method {
+        text-align: center;
+        background: var(--near);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .method .wrap {
+        max-width: 820px;
+      }
+
+      .method h2 {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.85rem, 3.4vw, 2.45rem);
+        font-weight: 600;
+      }
+
+      .method > .wrap > p.lead {
+        margin: 0 auto 3rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .method-rule {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--line), transparent);
+        margin: 3rem 0;
+      }
+
+      .method-sub {
+        text-align: left;
+      }
+
+      .method-sub h3 {
+        margin: 0 0 0.6rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      .method-sub p {
+        margin: 0 0 2rem;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+
+      /* ——— Meet：大图偏右 + 文字 ——— */
+      .meet {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meet-grid {
+        display: grid;
+        gap: clamp(2rem, 5vw, 3.5rem);
+        align-items: center;
+      }
+
+      @media (min-width: 900px) {
+        .meet-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+        }
+      }
+
+      .meet-copy h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.85rem, 3.4vw, 2.35rem);
+        font-weight: 600;
+      }
+
+      .meet-copy p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+      }
+
+      .meet-photo {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+
+      .meet-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s var(--ease-out);
+      }
+
+      .meet-photo:hover img {
+        transform: scale(1.05);
+      }
+
+      .meet-photo::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* ——— Quotes ——— */
+      .voices {
+        background: var(--near);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .voices h2 {
+        margin: 0 0 3rem;
+        font-size: clamp(1.85rem, 3.4vw, 2.35rem);
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .quote-grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 900px) {
+        .quote-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .quote-card {
+        border: 1px solid var(--line);
+        padding: 2rem 1.75rem;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          border-color 0.35s,
+          transform 0.45s var(--ease-out);
+      }
+
+      .quote-card:hover {
+        border-color: rgba(255, 255, 255, 0.35);
+        transform: translateY(-6px);
+      }
+
+      .quote-card p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: #dfe3ea;
+        line-height: 1.65;
+      }
+
+      .quote-card cite {
+        font-style: normal;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      /* ——— Blog list（大字竖排列表感）——— */
+      .desk {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .desk-head {
+        max-width: 720px;
+        margin-bottom: clamp(2rem, 5vw, 3rem);
+      }
+
+      .desk-head h2 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.85rem, 3.4vw, 2.35rem);
+        font-weight: 600;
+      }
+
+      .desk-head p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .post-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .post-row {
+        display: block;
+        padding: clamp(1.75rem, 3vw, 2.25rem) 0;
+        border-bottom: 1px solid var(--line);
+        transition: padding-left 0.45s var(--ease-out);
+      }
+
+      .post-row:hover {
+        padding-left: 6px;
+      }
+
+      .post-row h3 {
+        margin: 0;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.35;
+        transition: color 0.25s;
+      }
+
+      .post-row:hover h3 {
+        color: var(--accent);
+      }
+
+      /* ——— CTA band ——— */
+      .cta-band {
+        text-align: center;
+        padding: clamp(4rem, 12vw, 6rem) clamp(1rem, 4vw, 3rem);
+        background: linear-gradient(180deg, var(--black) 0%, var(--near) 100%);
+      }
+
+      .cta-band h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.65rem, 3vw, 2rem);
+        font-weight: 600;
+      }
+
+      .cta-band p {
+        margin: 0 auto 1.75rem;
+        color: var(--muted);
+        max-width: 420px;
+        font-size: 0.95rem;
+      }
+
+      /* ——— Site footer ——— */
+      .site-footer {
+        padding: clamp(3rem, 8vw, 4.5rem) clamp(1rem, 4vw, 3rem) 2rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-grid {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 900px) {
+        .footer-grid {
+          grid-template-columns: 1.2fr 1fr 1fr;
+        }
+      }
+
+      .need-help {
+        font-size: 0.72rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-grid address {
+        font-style: normal;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .footer-links a {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: color 0.25s;
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      .fine-print {
+        max-width: 1240px;
+        margin: 2.5rem auto 0;
+        padding-top: 1.75rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.68rem;
+        color: rgba(255, 255, 255, 0.38);
+        text-align: center;
+        letter-spacing: 0.06em;
+      }
+
+      /* Floating action（模板右下角 Contact）*/
+      .fab {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        z-index: 120;
+        padding: 1rem 1.35rem;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        background: var(--accent);
+        color: #000;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 14px 45px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(18px);
+        animation: fabIn 0.7s var(--ease-out) 1.2s forwards;
+        transition: transform 0.25s var(--ease-out);
+      }
+
+      .fab:hover {
+        transform: translateY(-4px);
+      }
+
+      @keyframes fabIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .fab {
+          left: 1rem;
+          right: 1rem;
+          bottom: 1rem;
+          width: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .hero-media img {
+          animation: none;
+        }
+        .hero-h1 span,
+        .hero-lead,
+        .hero-actions {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .fab {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主内容</a>
+
+    <header class="site-header" id="header">
+      <a href="#" class="brand" aria-label="O-Link 首页">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          O-Link<br />
+          出海伙伴
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="桌面导航">
+        <a href="#about">关于</a>
+        <a href="#spectrum">业务板块</a>
+        <a href="#method">方法论</a>
+        <a href="#desk">洞察</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <nav aria-label="移动端导航">
+        <a href="#about">关于</a>
+        <a href="#spectrum">业务板块</a>
+        <a href="#method">方法论</a>
+        <a href="#desk">洞察</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- Hero：对齐参考站「全屏人像 + 居中标题 + 全大写支持句 + 幽灵按钮」-->
+      <section class="hero" aria-label="首屏">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1920&q=85"
+            alt=""
+            width="1920"
+            height="1080"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-inner">
+          <h1 class="hero-h1">
+            <span>直面不确定性时</span><br />
+            <span>你最可靠的</span><br />
+            <span>增长后盾</span>
+          </h1>
+          <p class="hero-lead">
+            中泰企业服务 · 平台型机构 · 陪伴企业在泰落地经营与增长 · 当时间与声誉承压时<br />
+            我们以系统化交付与本地陪跑，成为你最坚定的同行者
+          </p>
+          <div class="hero-actions">
+            <a class="btn-outline" href="#spectrum">稳固出海防线</a>
+            <a class="btn-outline" href="#method">了解作战能力</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="intro-strip">
+        <a href="#meet">继续阅读 — O-Link 是谁</a>
+      </div>
+
+      <!-- Mastery：对应参考站编号业务列 -->
+      <section class="spectrum" id="spectrum">
+        <div class="wrap spectrum-grid">
+          <div class="spectrum-head" data-reveal>
+            <h2>横跨企业在泰生命周期的关键防线</h2>
+            <p>我们以婴儿型 / 成长型 / 成熟型三大阶段组合交付，并在合规轴线上持续护航——对应 Bold 模板「编号 + 分隔线 + 竖列叙事」逻辑。</p>
+          </div>
+
+          <div class="practice-rows">
+            <article class="practice-row" data-reveal data-reveal-delay="1">
+              <span class="practice-num">01</span>
+              <h3>婴儿型 · 刚入泰企业的落地与用工</h3>
+            </article>
+            <article class="practice-row" data-reveal data-reveal-delay="2">
+              <span class="practice-num">02</span>
+              <h3>成长型 · 供应链与渠道的双边撮合</h3>
+            </article>
+            <article class="practice-row" data-reveal data-reveal-delay="3">
+              <span class="practice-num">03</span>
+              <h3>成熟型 · 付费增长与内容矩阵</h3>
+            </article>
+            <article class="practice-row" data-reveal>
+              <span class="practice-num">04</span>
+              <h3>合规与政策 · 申报减免与持续风控</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Method -->
+      <section class="method" id="method">
+        <div class="wrap" data-reveal>
+          <h2>O-Link 方法</h2>
+          <p class="lead">
+            我们的打法是主动拆解，而非被动响应：提前对齐本地合规与人脉冷启动，复盘证据链式的交付节点，并用同一套项目语言贯穿总部与东南亚一线。
+          </p>
+          <div class="method-rule"></div>
+          <div class="method-sub">
+            <h3>纵深拆解，不打无准备之仗</h3>
+            <p>从工厂选址、用工方案到经销商分级与达人矩阵，我们用里程碑压缩不确定性。</p>
+            <h3>扎根中泰双边的实战团队</h3>
+            <p>杭州增长中枢与湖南内容基地等多点协同，让「速度」与「质感」同时在线。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet -->
+      <section class="meet" id="meet">
+        <div class="wrap meet-grid">
+          <div class="meet-copy" data-reveal>
+            <h2 id="about">认识 O-Link</h2>
+            <p>
+              深耕互联网与跨境二十载，我们以「数字赋能 · 共生增长」为初心：累计赋能头部商家与制造工厂，
+              构建覆盖美妆、服装、家电与日用的全链路生态——每一位客户都值得一套 relentless、可复盘的增长方案。
+            </p>
+          </div>
+          <div class="meet-photo" data-reveal data-reveal-delay="1">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=85"
+              alt="团队协作"
+              width="720"
+              height="900"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Voices -->
+      <section class="voices" id="voices">
+        <div class="wrap">
+          <h2 data-reveal>伙伴的真实声音</h2>
+          <div class="quote-grid">
+            <blockquote class="quote-card" data-reveal data-reveal-delay="1">
+              <p>「六个月里从 BOI 咨询到用工落地，交付节奏像在主场打仗——我们终于敢把泰国产能写进年报。」</p>
+              <cite>智能制造 · 项目负责人</cite>
+            </blockquote>
+            <blockquote class="quote-card" data-reveal data-reveal-delay="2">
+              <p>「分销 + 达人矩阵搭好后 ROI 提前转正，作战室式的周报让我们和国内总部零时差对齐。」</p>
+              <cite>快消品牌 · 渠道总监</cite>
+            </blockquote>
+            <blockquote class="quote-card" data-reveal data-reveal-delay="3">
+              <p>「投流与私域合并复盘后线索成本明显下降——报表语言和北美总部一套口径。」</p>
+              <cite>B2B SaaS · 增长负责人</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desk -->
+      <section class="desk" id="desk">
+        <div class="wrap">
+          <div class="desk-head" data-reveal>
+            <h2>洞察 desk</h2>
+            <p>节选专题标题列表——对齐参考站「大字文章栈 + hover 微位移」样式。</p>
+          </div>
+          <div class="post-list">
+            <a href="#" class="post-row" data-reveal data-reveal-delay="1">
+              <h3>泰国用工合规的三个盲区：入产业园前你最该对齐的文件清单</h3>
+            </a>
+            <a href="#" class="post-row" data-reveal data-reveal-delay="2">
+              <h3>国货美妆在东南亚：经销商分级与达人矩阵如何共用一套漏斗</h3>
+            </a>
+            <a href="#" class="post-row" data-reveal data-reveal-delay="3">
+              <h3>B2B SaaS：LinkedIn 获客与 LINE 私域培育怎样共用 SQL 定义</h3>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact strip -->
+      <div class="cta-band" id="contact">
+        <div data-reveal>
+          <h2>需要一对一拆解你的阶段吗？</h2>
+          <p>留下企业与业务描述，顾问将以电话确认需求，并匹配婴儿型 / 成长型 / 成熟型组合。</p>
+          <a class="btn-outline" href="#">填写入会意向（预览占位）</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div data-reveal>
+          <div class="need-help">获取顾问支持</div>
+          <address>
+            杭州市 · 浙江省 · 中国<br />
+            info@o-link.com<br />
+            400-123-4567
+          </address>
+        </div>
+        <div class="footer-links" data-reveal data-reveal-delay="1">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <div class="footer-links" data-reveal data-reveal-delay="2">
+          <a href="#">微信</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+      <p class="fine-print">© 2026 by O-Link · 静态 HTML 预览 · 布局动效参考 Wix「Criminal Law Firm (Bold)」演示站</p>
+    </footer>
+
+    <button type="button" class="fab" id="fab">Contact Now</button>
+
+    <script>
+      (function () {
+        var header = document.getElementById("header");
+        var burger = document.getElementById("burger");
+        var drawer = document.getElementById("drawer");
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            header.classList.toggle("is-solid", window.scrollY > 48);
+          },
+          { passive: true },
+        );
+
+        function toggleMenu(open) {
+          burger.classList.toggle("is-open", open);
+          drawer.classList.toggle("is-open", open);
+          drawer.setAttribute("aria-hidden", open ? "false" : "true");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          document.body.style.overflow = open ? "hidden" : "";
+        }
+
+        burger.addEventListener("click", function () {
+          toggleMenu(!drawer.classList.contains("is-open"));
+        });
+
+        drawer.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            toggleMenu(false);
+          });
+        });
+
+        /* Scroll reveal — 接近 Wix 区块入场 */
+        var els = document.querySelectorAll("[data-reveal]");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (en) {
+                if (en.isIntersecting) {
+                  en.target.classList.add("is-visible");
+                  io.unobserve(en.target);
+                }
+              });
+            },
+            { root: null, threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+          );
+          els.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          els.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
+
+        document.getElementById("fab").addEventListener("click", function () {
+          document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+/**
+ * O-Link × Wix Design System token bridge.
+ * Loaded after `themes/default.global.css`; uses brand vars from `theme.css`.
+ */
+:root {
+  --wds-color-fill-standard-primary: var(--brand-navy);
+  --wds-color-fill-standard-primary-hover: var(--brand-navy-hover);
+  --wds-color-fill-standard-primary-active: var(--brand-navy-active);
+
+  --wds-color-fill-standard-secondary: var(--brand-gold);
+  --wds-color-fill-standard-secondary-hover: var(--brand-gold-hover);
+  --wds-color-fill-standard-secondary-active: var(--brand-gold-active);
+
+  --wds-color-fill-standard-light-secondary: var(--brand-gold);
+  --wds-color-fill-standard-light-secondary-hover: var(--brand-gold-hover);
+  --wds-color-fill-standard-light-secondary-active: var(--brand-gold-active);
+
+  --wds-color-text-standard-secondary: var(--brand-navy);
+}

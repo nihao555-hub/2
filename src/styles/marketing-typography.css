@@ -1,0 +1,32 @@
+/**
+ * O-Link marketing pages — shared type scale (use across home / services / cases).
+ */
+@layer components {
+  .olink-eyebrow {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-brand-gold;
+  }
+
+  .olink-section-title {
+    @apply font-[Cormorant_Garamond,Georgia,serif] text-[clamp(1.5rem,4vw,2.75rem)] md:text-4xl font-bold text-brand-navy tracking-tight leading-[1.12];
+  }
+
+  .olink-section-title-display {
+    @apply font-[Cormorant_Garamond,Georgia,serif] text-[clamp(1.75rem,5vw,3.5rem)] md:text-5xl font-black text-black tracking-tight leading-[1.1];
+  }
+
+  .olink-lead {
+    @apply text-sm md:text-base text-neutral-600 leading-relaxed;
+  }
+
+  .olink-caption {
+    @apply text-xs text-neutral-400 leading-relaxed;
+  }
+
+  .olink-card-title {
+    @apply text-base sm:text-lg font-semibold text-neutral-900 leading-snug;
+  }
+
+  .olink-card-body {
+    @apply text-sm text-neutral-500 leading-relaxed;
+  }
+}

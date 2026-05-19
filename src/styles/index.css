@@ -1,0 +1,14 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+@import '@wix/design-system/themes/default.global.css';
+@import '@wix/design-system/styles.global.css';
+@import './wds-olink-theme.css';
+@import './marketing-typography.css';
+
+/* Puck admin: fill viewport below header */
+.puck-admin-editor,
+.puck-admin-editor > div {
+  height: 100%;
+  min-height: 0;
+}
