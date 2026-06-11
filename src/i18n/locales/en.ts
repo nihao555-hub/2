@@ -34,11 +34,30 @@ export default {
     lastUpdated: "Last updated: May 19, 2026",
     privacyTitle: "Privacy Policy",
     privacyP1:
-      "This page is a high-level summary; a formal legal version will replace it after legal review. Nothing here is intended as a complete legal instrument.",
+      "O-Link (\"we\", \"us\") respects and protects your personal information. This Privacy Policy explains how we collect, use, store, and protect your information when you visit this website (o-link.vip), submit an inquiry form, or interact with us through third-party platforms such as Facebook/Meta.",
     privacyP2:
-      "We take privacy seriously. Contact details you submit via forms or chat are used only to respond to your inquiry. We do not sell or rent your data to third parties, and we avoid unrelated marketing spam.",
-    privacyP3:
-      "By continuing to use this site you acknowledge these principles. To access, correct, or delete personal information you have submitted, reach out via Join or our official email.",
+      "By continuing to use this site you acknowledge and agree to this Privacy Policy. If the policy is updated, the latest version will be published on this page.",
+    privacyS1H: "1. Information We Collect",
+    privacyS1B:
+      "(1) Information you submit directly: your name, phone number, email, WeChat/LINE ID, company name, industry, and inquiry details submitted via our forms, chat, or membership page; (2) the same categories of information submitted to us through third-party ad platforms (e.g., Facebook/Meta lead forms); (3) information collected automatically: browser type, device information, pages visited, and timestamps, used for site operation and experience optimization.",
+    privacyS2H: "2. How We Use Information",
+    privacyS2B:
+      "We use your information only to: respond to your inquiry and discuss potential cooperation; provide the services you request (e.g., Thailand market research and business landing); improve site content and user experience; and perform necessary internal analytics in compliance with applicable law. We do not sell or rent your personal information to any third party, nor use it for unrelated marketing spam.",
+    privacyS3H: "3. Cookies and Similar Technologies",
+    privacyS3B:
+      "This site may use cookies and similar technologies to remember your language preference, improve page experience, and measure site usage. You can manage or disable cookies in your browser settings, which may affect some features.",
+    privacyS4H: "4. Third-Party Platforms and Advertising (incl. Meta/Facebook)",
+    privacyS4B:
+      "We may run ads on platforms such as Meta (Facebook/Instagram). When you submit information to us through these platforms' lead forms, it is handled under this policy; those platforms also process related data under their own privacy policies (see Meta's policy at facebook.com/privacy/policy). We share necessary information with trusted service providers only to the extent required to serve you, and require them to honor equivalent confidentiality obligations.",
+    privacyS5H: "5. Data Retention and Security",
+    privacyS5B:
+      "We retain your information only as long as necessary for the purposes above, and apply reasonable technical and organizational safeguards (such as access control and encrypted transmission) to prevent loss, misuse, or unauthorized access, unless a longer retention period is required by law.",
+    privacyS6H: "6. Your Rights",
+    privacyS6B:
+      "You may access, correct, or delete the personal information you have submitted to us, or withdraw your consent. To exercise these rights, contact us via the Contact page or our official email, and we will handle your request within a reasonable time.",
+    privacyS7H: "7. Contact Us",
+    privacyS7B:
+      "If you have any questions, comments, or complaints about this Privacy Policy or how we handle personal information, please reach us via the Contact page or our official email.",
     termsTitle: "Terms of Service",
     termsP1:
       "This page summarizes our terms of service and is not a complete legal agreement; binding obligations are defined in contracts you sign with us.",
