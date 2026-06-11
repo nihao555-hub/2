@@ -19,7 +19,14 @@ export default function Privacy() {
         <div className="space-y-4 text-sm sm:text-[15px] text-neutral-700 leading-relaxed">
           <p>{t("legal.privacyP1")}</p>
           <p>{t("legal.privacyP2")}</p>
-          <p>{t("legal.privacyP3")}</p>
+          {[1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <section key={i} className="pt-2">
+              <h2 className="text-base sm:text-lg font-semibold text-brand-navy mb-2">
+                {t(`legal.privacyS${i}H`)}
+              </h2>
+              <p>{t(`legal.privacyS${i}B`)}</p>
+            </section>
+          ))}
         </div>
       </article>
     </div>
