@@ -79,6 +79,14 @@ test.describe("联系页（无站级 Footer）", () => {
   });
 });
 
+test.describe("LINE 授权页", () => {
+  test("/line/connect 展示扫码连上说明", async ({ page }) => {
+    await page.goto("/line/connect");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("main")).toContainText(/扫码|Scan|สแกน|LINE/i);
+  });
+});
+
 test.describe("导航与 404", () => {
   test("从首页进入业务板块", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === "mobile", "移动端主导藏于抽屉菜单，另测路由直达即可");

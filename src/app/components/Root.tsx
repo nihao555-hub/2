@@ -6,7 +6,8 @@ import CustomerServiceFab from "./CustomerServiceFab";
 
 export default function Root() {
   const { pathname } = useLocation();
-  const showFooter = pathname !== "/contact";
+  const isLiff = pathname.startsWith("/line/liff");
+  const showFooter = pathname !== "/contact" && !isLiff;
 
   if (pathname.startsWith("/admin")) {
     return null;
@@ -21,7 +22,7 @@ export default function Root() {
       </main>
       {/* key：路由切换时重置 Footer 内 Motion 状态，避免 whileInView/variants 卡在 opacity:0 */}
       {showFooter ? <Footer key={pathname} /> : null}
-      <CustomerServiceFab />
+      {isLiff ? null : <CustomerServiceFab />}
     </div>
   );
 }

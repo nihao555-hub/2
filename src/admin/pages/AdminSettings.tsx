@@ -2,6 +2,8 @@ import { FormEvent, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { DEFAULT_OFFICE_ADDRESS, fetchSiteSettings, saveSiteSettings } from "../../lib/siteSettings";
 import { useSiteSettings } from "../../app/contexts/SiteSettingsContext";
+import LineScanConnectCard from "../../app/components/LineScanConnectCard";
+import { buildLineAddFriendUrl } from "../../lib/line/addFriend";
 
 export default function AdminSettings() {
   const { refresh } = useSiteSettings();
@@ -79,14 +81,26 @@ export default function AdminSettings() {
           />
         </label>
         <label className="block text-sm">
-          <span className="text-slate-600">LINE ID</span>
+          <span className="text-slate-600">LINE 官方账号 ID（用户扫码加好友）</span>
           <input
             value={lineId}
             onChange={(e) => setLineId(e.target.value)}
             placeholder="@olink"
             className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"
           />
+          <span className="mt-1 block text-xs text-slate-500">
+            填好后前台只给用户看二维码：用 LINE 扫一扫或点按钮加好友。公开页 /line/connect，客服浮窗也会出码。
+          </span>
         </label>
+        {buildLineAddFriendUrl(lineId) ? (
+          <div className="rounded-xl border border-[#06C755]/20 bg-[#f7fff9] p-4">
+            <p className="mb-2 text-xs font-medium text-slate-600">用户将看到的扫码（保存后前台生效）</p>
+            <LineScanConnectCard oaId={lineId} compact />
+            <p className="mt-3 break-all text-[11px] text-slate-500">
+              分享链接：{typeof window !== "undefined" ? `${window.location.origin}/line/connect` : "/line/connect"}
+            </p>
+          </div>
+        ) : null}
         <label className="block text-sm">
           <span className="text-slate-600">微信号</span>
           <input

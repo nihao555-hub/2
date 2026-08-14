@@ -8,7 +8,11 @@ import { toast } from "sonner";
 import { AnimatePresence, motion } from "motion/react";
 import BrandLogo from "./BrandLogo";
 import AdvisorContactStrip from "./AdvisorContactStrip";
+import LineScanConnectCard from "./LineScanConnectCard";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { buildLineAddFriendUrl } from "../../lib/line/addFriend";
 import { submitChatLead, isLeadStorageEnabled } from "../../lib/leads";
+import { isValidLeadPhone, normalizePhoneForLead, OPEN_SUPPORT_CHAT_EVENT } from "../../lib/chatLead";
 
 type ChatMsg = { id: string; role: "bot" | "user"; text: string };
 
@@ -16,14 +20,9 @@ function chatPanelWidthVar() {
   return "min(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 1rem, 380px)";
 }
 
-function normalizePhoneForLead(raw: string): string {
-  let s = raw.trim().replace(/[\s\u3000\u00A0()-]/g, "");
-  s = s.replace(/[\uFF10-\uFF19]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xff10 + 0x30));
-  return s;
-}
-
 export default function CustomerServiceFab() {
   const { t, i18n } = useTranslation();
+  const { settings } = useSiteSettings();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [name, setName] = useState("");
@@ -64,6 +63,12 @@ export default function CustomerServiceFab() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
+  useEffect(() => {
+    const open = () => setOpen(true);
+    window.addEventListener(OPEN_SUPPORT_CHAT_EVENT, open);
+    return () => window.removeEventListener(OPEN_SUPPORT_CHAT_EVENT, open);
+  }, []);
+
   const handleQuickLead = async (e: React.FormEvent) => {
     e.preventDefault();
     const n = name.trim();
@@ -72,7 +77,7 @@ export default function CustomerServiceFab() {
       toast.error(t("chat.toastNeedName"));
       return;
     }
-    if (!/^\+?[0-9]{8,15}$/.test(p)) {
+    if (!isValidLeadPhone(p)) {
       toast.error(t("chat.toastBadPhone"));
       return;
     }
@@ -96,6 +101,9 @@ export default function CustomerServiceFab() {
 
   const fabBottom = "max(1rem, env(safe-area-inset-bottom, 0.75rem))";
   const fabRight = "max(1rem, env(safe-area-inset-right, 0.75rem))";
+  const hasLineQr = Boolean(
+    buildLineAddFriendUrl(settings.line_id || import.meta.env.VITE_LINE_ID || ""),
+  );
 
   return (
     <div
@@ -163,6 +171,11 @@ export default function CustomerServiceFab() {
             </div>
 
             <div className="border-t border-slate-200 bg-white p-3 shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:pb-3 space-y-3">
+              {hasLineQr ? (
+                <div className="rounded-xl border border-[#06C755]/20 bg-[#06C755]/5 p-3">
+                  <LineScanConnectCard compact />
+                </div>
+              ) : null}
               {!leadSent ? (
                 <form onSubmit={handleQuickLead}>
                   <div className="flex flex-col gap-3">
@@ -226,6 +239,7 @@ export default function CustomerServiceFab() {
 
       <motion.button
         type="button"
+        data-testid="customer-service-fab"
         aria-label={open ? t("chat.fabClose") : t("chat.fabOpen")}
         onClick={() => setOpen((o) => !o)}
         className="pointer-events-auto flex h-14 w-14 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-brand-gold text-brand-surface shadow-lg hover:bg-brand-gold-hover transition-colors ring-4 ring-white/90 shrink-0 self-end focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/90 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-brand-gold"

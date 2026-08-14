@@ -4,6 +4,7 @@ import AdminLayout from "../admin/AdminLayout";
 import AdminLogin from "../admin/pages/AdminLogin";
 import AdminLeads from "../admin/pages/AdminLeads";
 import AdminSettings from "../admin/pages/AdminSettings";
+import AdminLine from "../admin/pages/AdminLine";
 import AdminPagesList from "../admin/pages/AdminPagesList";
 import AdminPageEditor from "../admin/pages/AdminPageEditor";
 import AdminEnterpriseCatalog from "../admin/pages/AdminEnterpriseCatalog";
@@ -20,6 +21,10 @@ import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Sitemap from "./pages/Sitemap";
+import LineConnect from "./pages/LineConnect";
+import LineConnected from "./pages/LineConnected";
+import LineLiff from "./pages/LineLiff";
+import SupportCheck from "./pages/SupportCheck";
 
 export const router = createBrowserRouter([
   { path: "/admin/login", Component: AdminLogin },
@@ -38,6 +43,7 @@ export const router = createBrowserRouter([
           { path: "cases", Component: AdminCaseStudies },
           { path: "pages", Component: AdminPagesList },
           { path: "settings", Component: AdminSettings },
+          { path: "line", Component: AdminLine },
         ],
       },
     ],
@@ -52,6 +58,10 @@ export const router = createBrowserRouter([
       { path: "enterprises", Component: EnterpriseLibrary },
       { path: "team", Component: Team },
       { path: "contact", Component: Contact },
+      { path: "line/connect", Component: LineConnect },
+      { path: "line/connected", Component: LineConnected },
+      { path: "line/liff", Component: LineLiff },
+      { path: "support-check", Component: SupportCheck },
       { path: "privacy", Component: Privacy },
       { path: "terms", Component: Terms },
       { path: "sitemap", Component: Sitemap },

@@ -37,6 +37,9 @@ export default function AdminLayout() {
               <NavLink to="/admin/settings" className={navClass}>
                 联系方式
               </NavLink>
+              <NavLink to="/admin/line" className={navClass}>
+                LINE
+              </NavLink>
             </nav>
           </div>
           <div className="flex items-center gap-3">

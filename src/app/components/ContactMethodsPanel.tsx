@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Copy, MessageCircle, Sparkles } from "lucide-react";
 import { CONTACT_LINE, CONTACT_WECHAT_ID } from "../config/contactInfo";
@@ -111,6 +112,12 @@ export default function ContactMethodsPanel({ className = "", hideHeading = fals
               onCopy={() => copyToClipboard(row.copyText, t, `LINE · ${row.label}`)}
             />
           ))}
+          <Link
+            to="/line/connect"
+            className="mt-1 inline-flex text-xs font-medium text-[#06C755] hover:underline"
+          >
+            {t("lineOAuth.openAddFriend")} →
+          </Link>
         </div>
 
         <div className="mt-5 space-y-2.5">
