@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LINE 客服台</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #1b2a4a;
+        --line: #06c755;
+        --bg: #f4f5f7;
+        --border: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--navy);
+        height: 100vh;
+      }
+      .login {
+        max-width: 360px;
+        margin: 12vh auto;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .login h1 { font-size: 20px; margin: 0 0 8px; }
+      .login p { color: #64748b; font-size: 13px; margin: 0 0 16px; }
+      input, textarea, button {
+        font: inherit;
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+      }
+      button {
+        background: var(--navy);
+        color: #fff;
+        border: 0;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button.line { background: var(--line); }
+      .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+      .list { background: #fff; border-right: 1px solid var(--border); overflow: auto; }
+      .list h2 { font-size: 14px; margin: 0; padding: 16px; }
+      .item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        color: inherit;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 16px;
+      }
+      .item.active { background: #eef6ff; }
+      .item small { display: block; color: #64748b; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .chat { display: flex; flex-direction: column; min-width: 0; }
+      .msgs { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+      .bubble { max-width: 72%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
+      .in { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
+      .out { align-self: flex-end; background: #dcfce7; }
+      .composer { display: flex; gap: 8px; padding: 12px; background: #fff; border-top: 1px solid var(--border); }
+      .composer textarea { min-height: 44px; resize: none; }
+      .composer button { width: auto; padding: 10px 18px; }
+      .empty { margin: auto; color: #64748b; }
+      .err { color: #b91c1c; font-size: 13px; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="login" class="login">
+      <h1>LINE 客服台</h1>
+      <p>一个官方账号收全部消息，按会话分别回复。密码与 .env 里 ADMIN_PASSWORD 一致。</p>
+      <input id="password" type="password" placeholder="管理密码" />
+      <div style="height: 10px"></div>
+      <button type="button" onclick="login()">进入</button>
+      <p id="login-err" class="err"></p>
+    </div>
+    <div id="app" class="app" hidden>
+      <aside class="list">
+        <h2>会话</h2>
+        <div id="convos"></div>
+      </aside>
+      <section class="chat">
+        <div id="msgs" class="msgs"><p class="empty">选择左侧会话</p></div>
+        <form class="composer" onsubmit="reply(event)">
+          <textarea id="text" placeholder="回复客户…" rows="2"></textarea>
+          <button class="line" type="submit">发送</button>
+        </form>
+      </section>
+    </div>
+    <script>
+      let password = sessionStorage.getItem("cs-pass") || "";
+      let current = "";
+
+      async function api(path, opts = {}) {
+        const res = await fetch(path, {
+          ...opts,
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-password": password,
+            ...(opts.headers || {}),
+          },
+        });
+        if (res.status === 401) throw new Error("密码不对");
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || res.statusText);
+        return data;
+      }
+
+      async function login() {
+        password = document.getElementById("password").value.trim();
+        document.getElementById("login-err").textContent = "";
+        try {
+          await api("/api/conversations");
+          sessionStorage.setItem("cs-pass", password);
+          document.getElementById("login").hidden = true;
+          document.getElementById("app").hidden = false;
+          await refresh();
+          setInterval(refresh, 4000);
+        } catch (e) {
+          document.getElementById("login-err").textContent = e.message;
+        }
+      }
+
+      async function refresh() {
+        const list = await api("/api/conversations");
+        const box = document.getElementById("convos");
+        box.innerHTML = list
+          .map(
+            (c) =>
+              `<button class="item ${c.userId === current ? "active" : ""}" onclick="openConvo('${c.userId}')">
+                <strong>${escapeHtml(c.displayName)}</strong>
+                <small>${escapeHtml(c.lastText)}</small>
+              </button>`,
+          )
+          .join("");
+        if (current) await openConvo(current, true);
+      }
+
+      async function openConvo(userId, silent) {
+        current = userId;
+        const conv = await api("/api/conversations/" + encodeURIComponent(userId));
+        const msgs = document.getElementById("msgs");
+        msgs.innerHTML = conv.messages
+          .map(
+            (m) =>
+              `<div class="bubble ${m.direction === "outbound" ? "out" : "in"}">${escapeHtml(m.text)}</div>`,
+          )
+          .join("");
+        msgs.scrollTop = msgs.scrollHeight;
+        if (!silent) {
+          [...document.querySelectorAll(".item")].forEach((el) =>
+            el.classList.toggle("active", el.getAttribute("onclick")?.includes(userId)),
+          );
+        }
+      }
+
+      async function reply(e) {
+        e.preventDefault();
+        if (!current) return;
+        const el = document.getElementById("text");
+        const text = el.value.trim();
+        if (!text) return;
+        await api("/api/conversations/" + encodeURIComponent(current) + "/reply", {
+          method: "POST",
+          body: JSON.stringify({ text }),
+        });
+        el.value = "";
+        await openConvo(current);
+        await refresh();
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+
+      if (password) {
+        document.getElementById("password").value = password;
+        login();
+      }
+    </script>
+  </body>
+</html>
