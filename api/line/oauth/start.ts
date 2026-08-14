@@ -1,7 +1,14 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { buildLineAuthorizeUrl, loginScopesFromEnv } from "../../../server/line/oauth";
 import { generateCodeVerifier, generateNonce, generateOAuthState } from "../../../server/line/pkce";
-import { cookieHeader, queryParam, requestOrigin, sendJson, sendRedirect } from "../../../server/line/http";
+import {
+  cookieHeader,
+  headerValue,
+  queryParam,
+  requestOrigin,
+  sendJson,
+  sendRedirect,
+} from "../../../server/line/http";
 import { saveOAuthState } from "../../../server/line/store";
 import { getTenantBySlug, oauthCallbackUrl } from "../../../server/line/tenants";
 import { PLATFORM_TENANT_SLUG } from "../../../server/line/types";
@@ -32,6 +39,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const record = { state, tenantSlug: tenant.slug, codeVerifier, nonce, returnTo };
   await saveOAuthState(record);
 
+  const forceQr = queryParam(req, "qr") === "1";
+  const ua = headerValue(req, "user-agent");
+  const isMobile = /Mobile|Android|iPhone|iPad|iPod/i.test(ua);
   const authorizeUrl = buildLineAuthorizeUrl({
     clientId: tenant.loginChannelId,
     redirectUri,
@@ -41,6 +51,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     scope: loginScopesFromEnv(),
     botPrompt: "aggressive",
     uiLocales: "zh-CN th en",
+    initialAmrDisplay: forceQr || !isMobile ? "lineqr" : undefined,
   });
 
   sendRedirect(res, authorizeUrl, [

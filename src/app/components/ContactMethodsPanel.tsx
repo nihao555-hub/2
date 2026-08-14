@@ -116,7 +116,7 @@ export default function ContactMethodsPanel({ className = "", hideHeading = fals
             to="/line/connect"
             className="mt-1 inline-flex text-xs font-medium text-[#06C755] hover:underline"
           >
-            {t("lineOAuth.cta")} →
+            {t("lineOAuth.openAddFriend")} →
           </Link>
         </div>
 

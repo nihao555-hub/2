@@ -1,6 +1,26 @@
-# LINE 多租户授权：开发者平台要做什么、系统如何工作
+# LINE 扫码连上 + 多租户授权
 
-可以实现。**但 LINE 没有微信开放平台 / Slack 那种「把用户私人聊天权限 OAuth 给我们」的接口。**
+用户侧要的「一键扫码连上 LINE」，官方就是 **加好友二维码**，不是填 Channel Secret。
+
+1. 你先有一个 LINE 官方账号（OA），打开 Messaging API（一次性后台配置）。
+2. 网站展示 OA 的加好友二维码（或手机一点打开 LINE）。
+3. 用户用 LINE「扫一扫」→ 加好友 → 就可以聊天。加好友瞬间会打 webhook `follow`，我们拿到 userId，之后能收发。
+
+电脑上还有第二种官方二维码：**LINE Login 的「用 QR 登录」**（`initial_amr_display=lineqr`）。用手机 LINE 扫电脑上的码，登录并勾选加好友，一次完成身份 + 收发。
+
+很多客服 SaaS 网站右下角的 LINE 插件，本质也是 OA Manager 的 **Growth → Widgets** 或同一条加好友链接做成的 QR。
+
+## 官方二维码从哪里来
+
+- **Developers Console** → Messaging API 通道 → 页面上的 QR（扫了就是加这个机器人好友）
+- **Official Account Manager** → 首页 → 增加好友工具 → 建立「加入好友」QR
+- **OA Manager** → 设定 → Growth → Widgets → LINE Widget：这就是很多网站右下角「扫码开聊」插件
+
+本站 `/line/connect` 会用官方加好友链接 `https://line.me/R/ti/p/%40{ID}` 自己画二维码；后台「联系方式」或「LINE」里填好 LINE ID（如 `@olink`）即可。
+
+---
+
+## 你在 LINE 开发者平台要创建的东西
 
 官方能力拆成两段，合在一起才是「登录授权 + 信息收发」：
 

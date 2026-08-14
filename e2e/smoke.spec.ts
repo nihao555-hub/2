@@ -80,10 +80,10 @@ test.describe("联系页（无站级 Footer）", () => {
 });
 
 test.describe("LINE 授权页", () => {
-  test("/line/connect 展示授权说明", async ({ page }) => {
+  test("/line/connect 展示扫码连上说明", async ({ page }) => {
     await page.goto("/line/connect");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("main")).toContainText(/LINE|授权|Authorize|อนุญาต/i);
+    await expect(page.locator("main")).toContainText(/扫码|Scan|สแกน|LINE/i);
   });
 });
 

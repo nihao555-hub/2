@@ -41,3 +41,17 @@ test("authorize URL includes LINE Login + bot_prompt + PKCE", () => {
   assert.equal(url.searchParams.get("code_challenge"), codeChallengeS256(verifier));
   assert.equal(url.searchParams.get("nonce"), "n1");
 });
+
+test("desktop QR login sets initial_amr_display=lineqr", () => {
+  const url = new URL(
+    buildLineAuthorizeUrl({
+      clientId: "123",
+      redirectUri: "https://example.com/cb",
+      state: "s",
+      codeVerifier: generateCodeVerifier(),
+      initialAmrDisplay: "lineqr",
+    }),
+  );
+  assert.equal(url.searchParams.get("initial_amr_display"), "lineqr");
+  assert.equal(url.searchParams.get("bot_prompt"), "aggressive");
+});

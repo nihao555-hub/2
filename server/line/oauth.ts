@@ -20,6 +20,8 @@ export type AuthorizeUrlParams = {
   codeVerifier: string;
   botPrompt?: BotPrompt;
   uiLocales?: string;
+  /** Desktop: show LINE's official QR login instead of email. */
+  initialAmrDisplay?: "lineqr";
 };
 
 export function buildLineAuthorizeUrl(params: AuthorizeUrlParams): string {
@@ -34,6 +36,7 @@ export function buildLineAuthorizeUrl(params: AuthorizeUrlParams): string {
   url.searchParams.set("code_challenge_method", "S256");
   if (params.nonce) url.searchParams.set("nonce", params.nonce);
   if (params.uiLocales) url.searchParams.set("ui_locales", params.uiLocales);
+  if (params.initialAmrDisplay) url.searchParams.set("initial_amr_display", params.initialAmrDisplay);
   return url.toString();
 }
 

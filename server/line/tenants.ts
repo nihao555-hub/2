@@ -1,3 +1,4 @@
+import { buildLineAddFriendUrl } from "../../src/lib/line/addFriend";
 import { getSupabaseAdmin } from "./supabaseAdmin";
 import { PLATFORM_TENANT_SLUG, type LineTenant } from "./types";
 
@@ -126,6 +127,7 @@ export function publicTenantView(tenant: LineTenant) {
     loginChannelId: tenant.loginChannelId,
     liffId: tenant.liffId,
     oaBasicId: tenant.oaBasicId,
+    addFriendUrl: buildLineAddFriendUrl(tenant.oaBasicId) ?? "",
     loginConfigured: Boolean(tenant.loginChannelId && tenant.loginChannelSecret),
     messagingConfigured: Boolean(
       tenant.channelAccessToken || (tenant.messagingChannelId && tenant.messagingChannelSecret),

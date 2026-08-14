@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { getSupabase } from "../../lib/supabase";
+import { buildLineAddFriendUrl } from "../../lib/line/addFriend";
 
 type Tenant = {
   id: string;
@@ -65,6 +66,9 @@ export default function AdminLine() {
     [origin, selectedSlug],
   );
   const callbackUrl = useMemo(() => `${origin}/api/line/oauth/callback`, [origin]);
+  const oaIdForQr =
+    form.oa_basic_id.trim() || tenants.find((row) => row.slug === selectedSlug)?.oa_basic_id || "";
+  const addFriendUrl = buildLineAddFriendUrl(oaIdForQr);
 
   const load = async () => {
     const sb = getSupabase();
@@ -192,6 +196,14 @@ export default function AdminLine() {
           Webhook URL（填到 Messaging API 通道）：
           <code className="ml-2 break-all text-xs">{webhookUrl || "（部署后显示）"}</code>
         </p>
+        {addFriendUrl ? (
+          <p>
+            加好友链接（做成二维码给用户扫）：
+            <code className="ml-2 break-all text-xs">{addFriendUrl}</code>
+          </p>
+        ) : (
+          <p>填写官方账号 Basic ID（如 @olink）后，前台 /line/connect 会自动生成扫码加好友二维码。</p>
+        )}
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
