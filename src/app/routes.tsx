@@ -24,6 +24,7 @@ import Sitemap from "./pages/Sitemap";
 import LineConnect from "./pages/LineConnect";
 import LineConnected from "./pages/LineConnected";
 import LineLiff from "./pages/LineLiff";
+import SupportCheck from "./pages/SupportCheck";
 
 export const router = createBrowserRouter([
   { path: "/admin/login", Component: AdminLogin },
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
       { path: "line/connect", Component: LineConnect },
       { path: "line/connected", Component: LineConnected },
       { path: "line/liff", Component: LineLiff },
+      { path: "support-check", Component: SupportCheck },
       { path: "privacy", Component: Privacy },
       { path: "terms", Component: Terms },
       { path: "sitemap", Component: Sitemap },
