@@ -6,50 +6,91 @@
     <title>LINE 客服台</title>
     <style>
       :root {
-        color-scheme: light;
-        --navy: #1b2a4a;
+        --navy: #12233f;
         --line: #06c755;
-        --bg: #f4f5f7;
+        --gold: #c4a574;
+        --bg: #f3f4f6;
         --border: #e5e7eb;
+        --muted: #64748b;
       }
       * { box-sizing: border-box; }
+      html, body { height: 100%; }
       body {
         margin: 0;
-        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-family: "PingFang SC", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
         background: var(--bg);
         color: var(--navy);
-        height: 100vh;
       }
       .login {
-        max-width: 360px;
-        margin: 12vh auto;
-        background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 16px;
+        min-height: 100%;
+        display: grid;
+        place-items: center;
         padding: 24px;
       }
-      .login h1 { font-size: 20px; margin: 0 0 8px; }
-      .login p { color: #64748b; font-size: 13px; margin: 0 0 16px; }
+      .card {
+        width: min(440px, 100%);
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 16px 40px rgb(18 35 63 / 6%);
+      }
+      .card h1 { margin: 0; font-size: 22px; }
+      .card .lead { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 8px 0 18px; }
+      label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
       input, textarea, button {
         font: inherit;
         width: 100%;
-        border-radius: 10px;
+        border-radius: 12px;
         border: 1px solid var(--border);
-        padding: 10px 12px;
+        padding: 11px 12px;
       }
       button {
         background: var(--navy);
         color: #fff;
         border: 0;
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
       }
       button.line { background: var(--line); }
-      .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+      button.ghost { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+      .hint {
+        margin-top: 16px;
+        padding: 12px;
+        background: #f8fafc;
+        border-radius: 12px;
+        font-size: 12px;
+        color: var(--muted);
+        word-break: break-all;
+      }
+      .hint code { color: var(--navy); font-size: 12px; }
+      .err { color: #b91c1c; font-size: 13px; min-height: 18px; }
+      .app { display: grid; grid-template-rows: 56px 1fr; height: 100%; }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 16px;
+        background: var(--navy);
+        color: #fff;
+      }
+      .top b { font-size: 14px; }
+      .top small { color: #cbd5e1; }
+      .copy {
+        width: auto;
+        background: transparent;
+        border: 1px solid rgb(255 255 255 / 25%);
+        color: #fff;
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .shell { display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
       .list { background: #fff; border-right: 1px solid var(--border); overflow: auto; }
-      .list h2 { font-size: 14px; margin: 0; padding: 16px; }
+      .list h2 { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin: 0; padding: 14px 16px 8px; }
       .item {
-        display: block;
+        display: flex;
+        gap: 10px;
         width: 100%;
         text-align: left;
         background: transparent;
@@ -60,44 +101,103 @@
         padding: 12px 16px;
       }
       .item.active { background: #eef6ff; }
-      .item small { display: block; color: #64748b; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .chat { display: flex; flex-direction: column; min-width: 0; }
-      .msgs { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-      .bubble { max-width: 72%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
-      .in { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
-      .out { align-self: flex-end; background: #dcfce7; }
+      .avatar {
+        width: 36px; height: 36px; border-radius: 50%;
+        background: #dbeafe; color: var(--navy);
+        display: grid; place-items: center; font-size: 12px; font-weight: 700;
+        overflow: hidden; flex-shrink: 0;
+      }
+      .avatar img { width: 100%; height: 100%; object-fit: cover; }
+      .meta { min-width: 0; flex: 1; }
+      .meta strong { display: block; font-size: 14px; }
+      .meta small { display: block; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .chat { display: flex; flex-direction: column; min-width: 0; background: #eef2f7; }
+      .chat-head {
+        padding: 12px 16px;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        font-weight: 700;
+      }
+      .msgs { flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+      .row { display: flex; }
+      .row.out { justify-content: flex-end; }
+      .bubble { max-width: min(72%, 520px); padding: 9px 12px; border-radius: 16px; font-size: 14px; line-height: 1.5; }
+      .in .bubble { background: #fff; border: 1px solid var(--border); border-bottom-left-radius: 6px; }
+      .out .bubble { background: #dcfce7; border-bottom-right-radius: 6px; }
+      .time { font-size: 11px; color: var(--muted); margin-top: 4px; }
       .composer { display: flex; gap: 8px; padding: 12px; background: #fff; border-top: 1px solid var(--border); }
-      .composer textarea { min-height: 44px; resize: none; }
+      .composer textarea { min-height: 48px; resize: none; }
       .composer button { width: auto; padding: 10px 18px; }
-      .empty { margin: auto; color: #64748b; }
-      .err { color: #b91c1c; font-size: 13px; margin-top: 8px; }
+      .empty { margin: auto; color: var(--muted); text-align: center; line-height: 1.7; }
+      @media (max-width: 800px) {
+        .shell { grid-template-columns: 1fr; }
+        .list { display: none; }
+        .list.show { display: block; position: absolute; inset: 56px 0 0; z-index: 2; }
+      }
     </style>
   </head>
   <body>
     <div id="login" class="login">
-      <h1>LINE 客服台</h1>
-      <p>一个官方账号收全部消息，按会话分别回复。密码与 .env 里 ADMIN_PASSWORD 一致。</p>
-      <input id="password" type="password" placeholder="管理密码" />
-      <div style="height: 10px"></div>
-      <button type="button" onclick="login()">进入</button>
-      <p id="login-err" class="err"></p>
+      <div class="card">
+        <h1>LINE 客服台</h1>
+        <p class="lead">一个官方账号收全部消息，按会话分别回复。用手机 LINE 加好友后发一句，就会出现在左侧。</p>
+        <label for="password">管理密码</label>
+        <input id="password" type="password" placeholder="ADMIN_PASSWORD" />
+        <div style="height: 12px"></div>
+        <button type="button" onclick="login()">进入工作台</button>
+        <p id="login-err" class="err"></p>
+        <div class="hint">
+          把下面地址填进 LINE Developers → Messaging API → Webhook URL，打开 Use webhook，点 Verify：<br />
+          <code id="webhook-hint">正在检测公网地址…</code>
+          <div style="height: 8px"></div>
+          <button class="ghost" type="button" onclick="copyWebhook()">复制 Webhook</button>
+        </div>
+      </div>
     </div>
     <div id="app" class="app" hidden>
-      <aside class="list">
-        <h2>会话</h2>
-        <div id="convos"></div>
-      </aside>
-      <section class="chat">
-        <div id="msgs" class="msgs"><p class="empty">选择左侧会话</p></div>
-        <form class="composer" onsubmit="reply(event)">
-          <textarea id="text" placeholder="回复客户…" rows="2"></textarea>
-          <button class="line" type="submit">发送</button>
-        </form>
-      </section>
+      <header class="top">
+        <div>
+          <b id="bot-name">LINE 客服台</b>
+          <small id="bot-id"></small>
+        </div>
+        <button class="copy" type="button" onclick="copyWebhook()">复制 Webhook</button>
+      </header>
+      <div class="shell">
+        <aside class="list" id="list">
+          <h2>会话</h2>
+          <div id="convos"></div>
+        </aside>
+        <section class="chat">
+          <div class="chat-head" id="chat-head">选择左侧会话</div>
+          <div id="msgs" class="msgs"><p class="empty">还没有消息。请先把 Webhook 配好，再用 LINE 给官方账号发一句。</p></div>
+          <form class="composer" onsubmit="reply(event)">
+            <textarea id="text" placeholder="回复客户…（Enter 发送，Shift+Enter 换行）" rows="2"></textarea>
+            <button class="line" type="submit">发送</button>
+          </form>
+        </section>
+      </div>
     </div>
     <script>
       let password = sessionStorage.getItem("cs-pass") || "";
       let current = "";
+      let webhookUrl = "";
+      let names = {};
+
+      async function loadMeta() {
+        const meta = await fetch("/api/meta").then((r) => r.json());
+        webhookUrl = meta.webhookUrl || location.origin + "/webhook";
+        document.getElementById("webhook-hint").textContent = webhookUrl;
+        if (meta.bot?.displayName) {
+          document.getElementById("bot-name").textContent = meta.bot.displayName;
+          document.getElementById("bot-id").textContent = "  " + (meta.bot.basicId || "");
+        }
+      }
+
+      async function copyWebhook() {
+        await loadMeta();
+        await navigator.clipboard.writeText(webhookUrl);
+        alert("已复制：\n" + webhookUrl);
+      }
 
       async function api(path, opts = {}) {
         const res = await fetch(path, {
@@ -110,7 +210,7 @@
         });
         if (res.status === 401) throw new Error("密码不对");
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || res.statusText);
+        if (!res.ok) throw new Error(data.detail || data.error || res.statusText);
         return data;
       }
 
@@ -123,35 +223,50 @@
           document.getElementById("login").hidden = true;
           document.getElementById("app").hidden = false;
           await refresh();
-          setInterval(refresh, 4000);
+          setInterval(refresh, 3000);
         } catch (e) {
           document.getElementById("login-err").textContent = e.message;
         }
       }
 
+      function fmt(ts) {
+        const d = new Date(ts);
+        return d.toLocaleString("zh-CN", { hour12: false });
+      }
+
       async function refresh() {
         const list = await api("/api/conversations");
         const box = document.getElementById("convos");
+        if (!list.length) {
+          box.innerHTML = '<p class="empty" style="padding:16px">暂无会话</p>';
+          return;
+        }
+        names = Object.fromEntries(list.map((c) => [c.userId, c.displayName]));
         box.innerHTML = list
-          .map(
-            (c) =>
-              `<button class="item ${c.userId === current ? "active" : ""}" onclick="openConvo('${c.userId}')">
-                <strong>${escapeHtml(c.displayName)}</strong>
-                <small>${escapeHtml(c.lastText)}</small>
-              </button>`,
-          )
+          .map((c) => {
+            const initial = (c.displayName || "?").slice(0, 1);
+            const pic = c.pictureUrl
+              ? `<img src="${escapeHtml(c.pictureUrl)}" alt="">`
+              : initial;
+            return `<button class="item ${c.userId === current ? "active" : ""}" onclick="openConvo('${c.userId}')">
+              <span class="avatar">${pic}</span>
+              <span class="meta"><strong>${escapeHtml(c.displayName)}</strong><small>${escapeHtml(c.lastText)}</small></span>
+            </button>`;
+          })
           .join("");
-        if (current) await openConvo(current, true);
+        if (!current && list[0]) await openConvo(list[0].userId);
+        else if (current) await openConvo(current, true);
       }
 
       async function openConvo(userId, silent) {
         current = userId;
+        document.getElementById("chat-head").textContent = names[userId] || userId;
         const conv = await api("/api/conversations/" + encodeURIComponent(userId));
         const msgs = document.getElementById("msgs");
         msgs.innerHTML = conv.messages
           .map(
             (m) =>
-              `<div class="bubble ${m.direction === "outbound" ? "out" : "in"}">${escapeHtml(m.text)}</div>`,
+              `<div class="row ${m.direction === "outbound" ? "out" : "in"}"><div><div class="bubble">${escapeHtml(m.text)}</div><div class="time">${fmt(m.at)}</div></div></div>`,
           )
           .join("");
         msgs.scrollTop = msgs.scrollHeight;
@@ -168,22 +283,41 @@
         const el = document.getElementById("text");
         const text = el.value.trim();
         if (!text) return;
-        await api("/api/conversations/" + encodeURIComponent(current) + "/reply", {
-          method: "POST",
-          body: JSON.stringify({ text }),
-        });
-        el.value = "";
-        await openConvo(current);
-        await refresh();
+        el.disabled = true;
+        try {
+          await api("/api/conversations/" + encodeURIComponent(current) + "/reply", {
+            method: "POST",
+            body: JSON.stringify({ text }),
+          });
+          el.value = "";
+          await openConvo(current);
+          await refresh();
+        } catch (err) {
+          alert("发送失败：" + err.message);
+        } finally {
+          el.disabled = false;
+          el.focus();
+        }
       }
+
+      document.getElementById("text").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          document.querySelector(".composer").requestSubmit();
+        }
+      });
 
       function escapeHtml(s) {
         return String(s)
           .replaceAll("&", "&amp;")
           .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;");
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
       }
 
+      loadMeta().catch(() => {
+        document.getElementById("webhook-hint").textContent = location.origin + "/webhook";
+      });
       if (password) {
         document.getElementById("password").value = password;
         login();

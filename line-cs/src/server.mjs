@@ -22,10 +22,10 @@ if (!channelSecret || !channelAccessToken) {
 const client = new messagingApi.MessagingApiClient({ channelAccessToken });
 const app = express();
 
-app.use("/webhook", lineMiddleware({ channelSecret }));
-app.post("/webhook", async (req, res) => {
+app.post("/webhook", lineMiddleware({ channelSecret }), async (req, res) => {
   res.status(200).end();
   const events = req.body?.events || [];
+  console.log("webhook events", events.length, events.map((e) => e.type).join(","));
   for (const event of events) {
     try {
       await handleEvent(event);
@@ -33,6 +33,10 @@ app.post("/webhook", async (req, res) => {
       console.error("handleEvent", err instanceof HTTPFetchError ? err.body : err);
     }
   }
+});
+
+app.get("/webhook", (_req, res) => {
+  res.json({ ok: true, hint: "LINE 请用 POST 打这个地址" });
 });
 
 app.use(express.json());
@@ -46,6 +50,30 @@ function requireAdmin(req, res, next) {
   }
   next();
 }
+
+app.get("/api/meta", async (req, res) => {
+  let bot = null;
+  try {
+    const info = await client.getBotInfo();
+    bot = {
+      displayName: info.displayName,
+      basicId: info.basicId,
+      pictureUrl: info.pictureUrl || "",
+    };
+  } catch {
+    bot = null;
+  }
+  const proto = req.headers["x-forwarded-proto"] || req.protocol;
+  const host = req.headers["x-forwarded-host"] || req.headers.host;
+  const origin = `${proto}://${host}`;
+  res.json({
+    ok: true,
+    channelId: process.env.LINE_CHANNEL_ID || "",
+    webhookUrl: `${origin}/webhook`,
+    deskUrl: origin,
+    bot,
+  });
+});
 
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, channelId: process.env.LINE_CHANNEL_ID || "" });

@@ -22,6 +22,6 @@ LINE Developers Console → Messaging API → Webhook URL：
 https://你的公网域名/webhook
 ```
 
-本地调试需要 HTTPS 隧道（如 ngrok）指到 `http://127.0.0.1:8787/webhook`。打开 Use webhook，点 Verify。
+本地调试需要 HTTPS 隧道指到 `http://127.0.0.1:8787`。打开 Use webhook，点 Verify。客服台前端在同一域名的 `/`。
 
 密钥只放在 `.env`，不要提交到 Git，也不要发到聊天里。
