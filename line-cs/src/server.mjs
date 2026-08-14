@@ -255,6 +255,9 @@ function layout({ title, origin, body, authed }) {
     .line { background:var(--line); }
     .err { color:#b91c1c; }
     a.btn { display:inline-block; background:var(--line); color:#fff; text-decoration:none; padding:10px 16px; border-radius:12px; font-weight:700; }
+    .add { text-align:center; }
+    .add img { width: 220px; height: 220px; background:#fff; border:1px solid var(--border); border-radius:12px; }
+    .add .id { font-size:22px; font-weight:800; margin:8px 0; }
   </style>
 </head>
 <body>
@@ -315,13 +318,22 @@ app.get(["/", "/inbox"], (req, res) => {
           </a>`,
         )
         .join("")
-    : `<p class="muted">还没有会话。用 LINE 加好友 @480ljyun 发一句，然后刷新本页。</p>`;
+    : `<p class="muted">还没有会话。先加官方账号，再用 LINE 发一句，然后刷新本页。</p>`;
+  const addFriend = `
+        <div class="card add">
+          <h2 style="margin:0 0 8px">用手机加官方账号</h2>
+          <p class="muted">LINE 不能让官方号主动加别人，只能你扫码或搜 ID。</p>
+          <img src="/add-friend-qr.png" alt="加好友二维码" />
+          <div class="id">@480ljyun</div>
+          <p><a class="btn" href="https://line.me/R/ti/p/%40480ljyun">手机打开 LINE 加好友</a></p>
+          <p class="muted">LINE 里也可搜 ID：<b>@480ljyun</b>。加上后发一句「你好」，再刷新本页。</p>
+        </div>`;
   res.type("html").send(
     layout({
       title: "LINE 客服台",
       origin,
       authed: true,
-      body: `<div class="card"><h2 style="margin:0 0 8px">会话</h2>${items}</div>
+      body: `${addFriend}<div class="card"><h2 style="margin:0 0 8px">会话</h2>${items}</div>
         <p class="muted"><a href="/app${q}">打开带自动刷新的工作台</a></p>`,
     }),
   );
