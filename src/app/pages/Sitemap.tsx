@@ -11,6 +11,7 @@ const PUBLIC_ROUTES = [
   { path: "/cases", labelKey: "nav.cases" },
   { path: "/enterprises", labelKey: "nav.enterprises" },
   { path: "/contact", labelKey: "nav.member" },
+  { path: "/line/connect", labelKey: "sitemap.lineConnect" },
   { path: "/team", labelKey: "sitemap.team" },
   { path: "/privacy", labelKey: "footer.privacy" },
   { path: "/terms", labelKey: "footer.terms" },

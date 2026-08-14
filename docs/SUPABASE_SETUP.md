@@ -75,6 +75,8 @@ node scripts/seed-via-auth.mjs         # 用管理员会话写入（默认密码
 
 后台 **企业库** / **案例库** 可增删改；勾选 **已发布** 后，前台 `/enterprises`、`/cases` 按 `locale` 展示。
 
+LINE 多租户登录授权与消息收发：在 SQL Editor 再执行 `supabase/migrations/line_oauth.sql`，配置见 `docs/LINE_OAUTH_SETUP.md`。后台路径 `/admin/line`。
+
 ## 8. 后续版本（规划）
 
 | 阶段 | 内容 |

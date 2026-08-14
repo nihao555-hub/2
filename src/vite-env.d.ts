@@ -14,6 +14,8 @@ interface ImportMetaEnv {
   readonly VITE_WECHAT_QR_IMAGE?: string;
   readonly VITE_SUPABASE_URL?: string;
   readonly VITE_SUPABASE_ANON_KEY?: string;
+  /** LIFF ID for in-LINE embedded login (LINE Login channel → LIFF tab). */
+  readonly VITE_LINE_LIFF_ID?: string;
 }
 
 interface ImportMeta {
