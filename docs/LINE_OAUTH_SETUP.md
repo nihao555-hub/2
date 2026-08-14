@@ -1,14 +1,31 @@
-# LINE 扫码连上 + 多租户授权
+# 傻瓜流程：用户只扫码
 
-用户侧要的「一键扫码连上 LINE」，官方就是 **加好友二维码**，不是填 Channel Secret。
+分两拨人，不要混在一起。
 
-1. 你先有一个 LINE 官方账号（OA），打开 Messaging API（一次性后台配置）。
-2. 网站展示 OA 的加好友二维码（或手机一点打开 LINE）。
-3. 用户用 LINE「扫一扫」→ 加好友 → 就可以聊天。加好友瞬间会打 webhook `follow`，我们拿到 userId，之后能收发。
+## 用户（永远只要一步）
 
-电脑上还有第二种官方二维码：**LINE Login 的「用 QR 登录」**（`initial_amr_display=lineqr`）。用手机 LINE 扫电脑上的码，登录并勾选加好友，一次完成身份 + 收发。
+打开网站 → 扫二维码或点「打开 LINE」→ 加好友 → 直接聊天。
 
-很多客服 SaaS 网站右下角的 LINE 插件，本质也是 OA Manager 的 **Growth → Widgets** 或同一条加好友链接做成的 QR。
+不填 Channel Secret、不登录开发者后台、不授权一堆权限。
+
+入口已经接好：
+
+- 公开页 `/line/connect`
+- 右下角客服浮窗里的 LINE 码
+- 所有 LINE 图标（加好友链接）
+
+## 你们自己（只做一次）
+
+1. 注册 [LINE 官方账号](https://manager.line.biz/)，打开 **Messaging API**。
+2. 把官方账号 ID（如 `@olink`）填进后台 **联系方式 → LINE ID** 并保存。前台立刻出码。
+3. （要自动收进系统、主动回复）把 Webhook 填成  
+   `https://你们的域名/api/line/webhook?tenant=platform`  
+   打开 Use webhook。Channel Secret / Token 放服务器环境变量或后台 LINE 页。
+
+没有第 3 步：用户扫完也能加到你们官方账号，只是消息还在 LINE App 里，不会进网站后台。
+
+开发者控制台、OAuth、LIFF 都是进阶项，用户看不见。
+
 
 ## 官方二维码从哪里来
 

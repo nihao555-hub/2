@@ -8,6 +8,9 @@ import { toast } from "sonner";
 import { AnimatePresence, motion } from "motion/react";
 import BrandLogo from "./BrandLogo";
 import AdvisorContactStrip from "./AdvisorContactStrip";
+import LineScanConnectCard from "./LineScanConnectCard";
+import { useSiteSettings } from "../contexts/SiteSettingsContext";
+import { buildLineAddFriendUrl } from "../../lib/line/addFriend";
 import { submitChatLead, isLeadStorageEnabled } from "../../lib/leads";
 
 type ChatMsg = { id: string; role: "bot" | "user"; text: string };
@@ -24,6 +27,7 @@ function normalizePhoneForLead(raw: string): string {
 
 export default function CustomerServiceFab() {
   const { t, i18n } = useTranslation();
+  const { settings } = useSiteSettings();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [name, setName] = useState("");
@@ -96,6 +100,9 @@ export default function CustomerServiceFab() {
 
   const fabBottom = "max(1rem, env(safe-area-inset-bottom, 0.75rem))";
   const fabRight = "max(1rem, env(safe-area-inset-right, 0.75rem))";
+  const hasLineQr = Boolean(
+    buildLineAddFriendUrl(settings.line_id || import.meta.env.VITE_LINE_ID || ""),
+  );
 
   return (
     <div
@@ -163,6 +170,11 @@ export default function CustomerServiceFab() {
             </div>
 
             <div className="border-t border-slate-200 bg-white p-3 shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] sm:pb-3 space-y-3">
+              {hasLineQr ? (
+                <div className="rounded-xl border border-[#06C755]/20 bg-[#06C755]/5 p-3">
+                  <LineScanConnectCard compact />
+                </div>
+              ) : null}
               {!leadSent ? (
                 <form onSubmit={handleQuickLead}>
                   <div className="flex flex-col gap-3">

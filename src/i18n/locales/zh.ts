@@ -696,8 +696,8 @@ export default {
   },
   lineOAuth: {
     eyebrow: "LINE Connect",
-    title: "扫码连上 LINE",
-    lead: "用 LINE 扫一扫加官方账号为好友，即可收发消息。电脑打开后也会出现 LINE 官方登录二维码。",
+    title: "扫码加 LINE",
+    lead: "打开 LINE 扫一扫，或手机点下面按钮。加好友后就能直接对话，不用填表、不用登录。",
     scanTitle: "打开 LINE，扫一扫即可连上",
     scanHint: "用 LINE 的「扫一扫」对准二维码，加好友后就能聊天",
     scanAfter: "加好友后，您发来的消息会进入我们的后台；我们也可以主动回复您。",

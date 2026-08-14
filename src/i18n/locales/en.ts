@@ -697,8 +697,8 @@ export default {
   },
   lineOAuth: {
     eyebrow: "LINE Connect",
-    title: "Scan to connect LINE",
-    lead: "Scan the Official Account QR with LINE to add us as a friend and start messaging. On desktop, LINE Login can show its official QR as well.",
+    title: "Scan to add LINE",
+    lead: "Open LINE and scan, or tap the button on your phone. After adding us as a friend you can chat—no form, no login.",
     scanTitle: "Open LINE and scan to connect",
     scanHint: "Use LINE’s QR scanner. After adding the Official Account you can chat.",
     scanAfter: "Messages you send arrive in our inbox, and we can reply to you.",

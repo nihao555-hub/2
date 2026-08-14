@@ -1,3 +1,5 @@
+import { buildLineAddFriendUrl } from "../../lib/line/addFriend";
+
 export type SupportChannelId = "whatsapp" | "line" | "wechat";
 
 export type SupportChannel = {
@@ -14,12 +16,6 @@ function buildWhatsAppHref(number: string): string | null {
   const digits = digitsOnly(number);
   if (digits.length < 8) return null;
   return `https://wa.me/${digits}`;
-}
-
-function buildLineHref(lineId: string): string | null {
-  const id = lineId.trim().replace(/^@/, "");
-  if (!id) return null;
-  return `https://line.me/ti/p/~${encodeURIComponent(id)}`;
 }
 
 const WECHAT_ID_RE = /^[a-zA-Z][-_a-zA-Z0-9]{5,19}$/;
@@ -49,7 +45,7 @@ export function buildChannelsFromMap(settings: Record<string, string>): SupportC
 
   const lineId = settings.line_id?.trim();
   if (lineId) {
-    const href = buildLineHref(lineId);
+    const href = buildLineAddFriendUrl(lineId);
     if (href) channels.push({ id: "line", href });
   }
 
@@ -78,7 +74,7 @@ export function buildChannelsFromEnv(): SupportChannel[] {
 
   const lineId = import.meta.env.VITE_LINE_ID?.trim();
   if (lineId) {
-    const href = buildLineHref(lineId);
+    const href = buildLineAddFriendUrl(lineId);
     if (href) channels.push({ id: "line", href });
   }
 
