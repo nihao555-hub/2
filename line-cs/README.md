@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-打开 http://127.0.0.1:8787 ，管理密码默认是 `.env` 里的 `ADMIN_PASSWORD`。
+打开 http://127.0.0.1:8787 ，点「进入」即可（密码默认是 `.env` 里的 `ADMIN_PASSWORD`）。也可以用 `http://127.0.0.1:8787/?p=密码` 直接进工作台。不要把浏览器停在 `/webhook`，那是给 LINE 服务器 POST 用的；用浏览器打开它会跳回客服台。
 
 ## Webhook
 
