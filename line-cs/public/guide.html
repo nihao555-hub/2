@@ -156,9 +156,28 @@
         border-radius: 12px;
         font-weight: 700;
       }
+      .who {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .who .card { margin: 0; }
+      .who h3 { margin: 0 0 8px; font-size: 16px; }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 2px 8px;
+        margin-bottom: 8px;
+      }
+      .tag.no { background: #dcfce7; color: #166534; }
+      .tag.yes { background: #ffedd5; color: #9a3412; }
       @media (max-width: 860px) {
         .page { grid-template-columns: 1fr; }
         nav.toc { position: static; }
+        .who { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -170,66 +189,78 @@
     <div class="page">
       <nav class="toc">
         <p>目录</p>
-        <a href="#keys">需要哪些密钥</a>
+        <a href="#who">谁需要做</a>
+        <a href="#keys">只复制这 3 个</a>
         <a href="#s1">1. 启用 Messaging API</a>
         <a href="#s2">2. 复制 Channel ID</a>
         <a href="#s3">3. 复制 Channel secret</a>
         <a href="#s4">4. 签发 Access token</a>
         <a href="#s5">5. 填写 Webhook</a>
         <a href="#s6">6. 改成 Bot 模式</a>
-        <a href="#s7">7. 填进客服台</a>
+        <a href="#s7">7. 粘贴到后台</a>
         <a href="#faq">常见问题</a>
       </nav>
       <article>
         <h1>商家接入自己的 LINE 官方账号</h1>
         <p class="lead">
-          平台默认可以用我们统一的一个官方号收全部会话。如果你希望客户加的是<strong>你自己的 LINE 官方账号</strong>，必须自己开通官方号，并把下面 3 个密钥填进客服台。
-        </p>
-        <p class="note">
-          LINE 没有「扫码把别人的官方号授权给 SaaS」这种官方能力。密钥只能从你自己的 LINE Developers Console 复制。下面截图是标注示意，图里的数字和 token 都是假的，不要照抄。
+          <strong>不是每个客户都要做这些。</strong>加好友的终端用户什么都不用配。只有商家想用「自己的 LINE 官方号」收消息时，才要复制 3 个密钥。
         </p>
 
-        <h2 id="keys">要交给客服台的密钥</h2>
+        <h2 id="who">谁需要做、谁不用做</h2>
+        <div class="who">
+          <div class="card">
+            <span class="tag no">不用密钥</span>
+            <h3>终端客户（加好友的人）</h3>
+            <p>扫码或搜 ID 加上官方号，发消息即可。看不到、也不用填任何密钥。</p>
+          </div>
+          <div class="card">
+            <span class="tag no">不用密钥</span>
+            <h3>商家用平台统一号</h3>
+            <p>默认方案：大家共用平台这一个官方账号，消息按会话分开回复。商家<strong>不用</strong>去 LINE 控制台复制密钥，也<strong>不用</strong>改 env。</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="tag yes">才要复制密钥</span>
+          <h3>商家要用自己的官方号</h3>
+          <p>客户加的是商家自己的 LINE 号时，这个商家才需要开通官方账号，并复制下面 3 个密钥。<strong>粘贴到客服台后台表单</strong>，不是改服务器上的 <code>.env</code> 文件。</p>
+          <p class="muted" style="margin-bottom:0"><code>.env</code> 只给我们自己部署这一套系统时用。以后每个商家登录网页填写即可，不会让商家去改服务器文件。</p>
+        </div>
+        <p class="note">
+          LINE 没有「扫码把别人的官方号授权给 SaaS」这种官方能力。要用自己的号，只能从自己的 LINE Developers Console 复制密钥。下面截图是标注示意，图里的数字和 token 都是假的，不要照抄。
+        </p>
+
+        <h2 id="keys">只要复制这 3 个</h2>
         <div class="card">
           <table>
             <thead>
               <tr>
-                <th>填到我们系统</th>
-                <th>LINE 控制台名字</th>
-                <th>用来做什么</th>
-                <th>能不能公开</th>
+                <th>复制什么</th>
+                <th>长什么样</th>
+                <th>粘贴到哪里</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><code>LINE_CHANNEL_ID</code></td>
-                <td>Channel ID</td>
-                <td>识别是哪一个官方号</td>
-                <td>相对不敏感</td>
+                <td><strong>Channel ID</strong></td>
+                <td>一串数字，例如 1234567890</td>
+                <td>后台表单「频道 ID」</td>
               </tr>
               <tr>
-                <td><code>LINE_CHANNEL_SECRET</code></td>
-                <td>Channel secret</td>
-                <td>校验 Webhook 真的是 LINE 发来的</td>
-                <td class="secret">机密</td>
+                <td><strong>Channel secret</strong></td>
+                <td>点 Show 后出现的一串字符</td>
+                <td>后台表单「频道密钥」<span class="secret">机密</span></td>
               </tr>
               <tr>
-                <td><code>LINE_CHANNEL_ACCESS_TOKEN</code></td>
-                <td>Channel access token（长期）</td>
-                <td>代你给客户回复消息</td>
-                <td class="secret">机密，泄露等于被盗号群发</td>
-              </tr>
-              <tr>
-                <td><code>LINE_OA_BASIC_ID</code></td>
-                <td>Bot basic ID，例如 @yourshop</td>
-                <td>客服台展示加好友 ID</td>
-                <td>本来就是给客户搜的</td>
+                <td><strong>Channel access token</strong>（长期）</td>
+                <td>点 Issue 后出现的很长一串</td>
+                <td>后台表单「访问令牌」<span class="secret">机密</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p>现在<strong>不需要</strong> LINE Login 的密钥、LIFF ID、个人 LINE 账号密码。那些是网站扫码登录用的，不是客服收消息用的。</p>
-        <p>你要在 LINE 控制台自己填的（不是密钥）：Webhook URL。平台会给你一条 <code>https://客服台域名/webhook</code>，必须是 HTTPS。</p>
+        <p>可选再填 <strong>Bot basic ID</strong>（<code>@店铺ID</code>），方便客户搜好友。</p>
+        <p><strong>不要复制、也不用给：</strong> LINE Login 密钥、LIFF ID、个人 LINE 密码、手机号。</p>
+        <p>另外有一项<strong>不是密钥</strong>：Webhook URL。由平台生成，商家填回 LINE 控制台（必须 https）。</p>
 
         <h2 id="s1">第 1 步：开通官方账号并启用 Messaging API</h2>
         <div class="card">
@@ -253,7 +284,7 @@
           <p>复制 <strong>Channel ID</strong>。这是一串数字，例如 <code>1234567890</code>。</p>
           <a class="shot" href="/guide-assets/line-key-02-channel-id.jpg" target="_blank">
             <img src="/guide-assets/line-key-02-channel-id.jpg" alt="复制 Channel ID" />
-            <span>复制 Channel ID，填到 LINE_CHANNEL_ID</span>
+            <span>复制 Channel ID，粘贴到后台「频道 ID」</span>
           </a>
         </div>
 
@@ -267,7 +298,7 @@
           </ol>
           <a class="shot" href="/guide-assets/line-key-03-channel-secret.jpg" target="_blank">
             <img src="/guide-assets/line-key-03-channel-secret.jpg" alt="复制 Channel secret" />
-            <span>复制 Channel secret，填到 LINE_CHANNEL_SECRET</span>
+            <span>复制 Channel secret，粘贴到后台「频道密钥」</span>
           </a>
         </div>
 
@@ -282,7 +313,7 @@
           </ol>
           <a class="shot" href="/guide-assets/line-key-04-access-token.jpg" target="_blank">
             <img src="/guide-assets/line-key-04-access-token.jpg" alt="签发 Channel access token" />
-            <span>签发并复制长期 token，填到 LINE_CHANNEL_ACCESS_TOKEN</span>
+            <span>签发并复制长期 token，粘贴到后台「访问令牌」</span>
           </a>
           <p>同一页还能看到 Bot basic ID（@ 开头）。可选填到 <code>LINE_OA_BASIC_ID</code>。</p>
         </div>
@@ -322,25 +353,31 @@
           </a>
         </div>
 
-        <h2 id="s7">第 7 步：填进客服台并自测</h2>
+        <h2 id="s7">第 7 步：粘贴到客服台后台</h2>
         <div class="card">
-          <p>把 3 个密钥写入客服台配置（现在是 <code>line-cs/.env</code>，以后会是商家后台表单）：</p>
-          <pre>LINE_CHANNEL_ID=1234567890
-LINE_CHANNEL_SECRET=你的_channel_secret
-LINE_CHANNEL_ACCESS_TOKEN=你的_长期_token
-LINE_OA_BASIC_ID=@yourshop</pre>
+          <p><strong>商家不用改 .env 文件。</strong>登录客服台后台，在「接入 LINE」表单里粘贴这 3 项即可：</p>
           <ol>
-            <li>重启客服台。</li>
-            <li>用手机 LINE 搜 Basic ID，或扫 Developers Console 上的二维码，加上你自己的官方号。</li>
+            <li>频道 ID = Channel ID</li>
+            <li>频道密钥 = Channel secret</li>
+            <li>访问令牌 = 长期 Channel access token</li>
+          </ol>
+          <p>平台会保存到服务器，并给你一条专属 Webhook，你再填回 LINE 控制台（第 5 步）。</p>
+          <p class="muted">现在这套演示还是单租户，密钥暂时写在我们自己的 <code>.env</code> 里，那是给开发部署用的，不是给每个商家的操作。</p>
+          <ol>
+            <li>用手机 LINE 加上<strong>你自己的</strong>官方号。</li>
             <li>发一句「你好」。</li>
             <li>刷新客服台，左侧应出现会话；在里面回复，手机 LINE 应能收到。</li>
           </ol>
-          <p class="note">Channel secret 和 Access token 只放服务器配置，不要提交 Git，不要发到聊天。怀疑泄露就在控制台 Reissue，然后立刻更新客服台。</p>
+          <p class="note">Channel secret 和 Access token 不要发到聊天、不要截图带完整内容。怀疑泄露就在控制台 Reissue，然后立刻更新后台。</p>
         </div>
 
         <h2 id="faq">常见问题</h2>
         <div class="card faq">
           <dl>
+            <dt>每个客户都要这么做吗？</dt>
+            <dd>不用。加好友的人什么都不用配。商家如果用平台统一号，也不用配。只有商家要接自己的官方号时，才复制上面 3 个密钥。</dd>
+            <dt>他们也要填进 env 文件吗？</dt>
+            <dd>不要。商家只在网页后台粘贴。env 是我们部署服务器时用的配置文件，不会发给每个商家去改。</dd>
             <dt>能不能扫一个码，把我的个人 LINE 接到客服台？</dt>
             <dd>不能。客服收发必须走官方账号 + Messaging API。个人号云设备、扫电脑登录码属于非官方协议，我们不做。</dd>
             <dt>客户会不会加错号？</dt>
