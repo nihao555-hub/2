@@ -14,7 +14,7 @@ npm run dev
 
 打开 http://127.0.0.1:8787 ，点「进入」即可（密码默认是 `.env` 里的 `ADMIN_PASSWORD`）。也可以用 `http://127.0.0.1:8787/?p=密码` 直接进工作台。不要把浏览器停在 `/webhook`，那是给 LINE 服务器 POST 用的；用浏览器打开它会跳回客服台。
 
-商家以后要接入**自己的** LINE 官方账号时，需要的密钥和截图步骤见：[docs/merchant-own-line-account.md](docs/merchant-own-line-account.md)。
+商家以后要接入**自己的** LINE 官方账号时，打开客服台的 `/guide` 查看图文步骤，或阅读 [docs/merchant-own-line-account.md](docs/merchant-own-line-account.md)。
 
 ## Webhook
 

@@ -153,6 +153,10 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, channelId: process.env.LINE_CHANNEL_ID || "" });
 });
 
+app.get("/guide", (_req, res) => {
+  res.type("html").send(readFileSync(join(root, "public", "guide.html"), "utf8"));
+});
+
 app.get("/api/conversations", requireAdmin, (_req, res) => {
   res.json(listConversations().map(({ messages, ...rest }) => rest));
 });
@@ -236,9 +240,10 @@ function layout({ title, origin, body, authed }) {
     :root { --navy:#12233f; --line:#06c755; --bg:#f3f4f6; --border:#e5e7eb; --muted:#64748b; }
     * { box-sizing: border-box; }
     body { margin:0; font-family:"PingFang SC","Noto Sans SC",ui-sans-serif,system-ui,sans-serif; background:var(--bg); color:var(--navy); }
-    header { background:var(--navy); color:#fff; padding:14px 16px; }
+    header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
     header b { display:block; font-size:16px; }
     header small { color:#cbd5e1; word-break:break-all; }
+    header .nav { color:#fff; text-decoration:none; border:1px solid rgb(255 255 255 / 25%); border-radius:10px; padding:6px 10px; font-size:13px; white-space:nowrap; }
     .wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
     .card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:12px; }
     .item { display:block; text-decoration:none; color:inherit; padding:12px 0; border-bottom:1px solid var(--border); }
@@ -262,8 +267,11 @@ function layout({ title, origin, body, authed }) {
 </head>
 <body>
   <header>
-    <b>LINE 客服台</b>
-    <small>Webhook（填到 LINE Console）：${escapeHtml(webhook)}</small>
+    <div>
+      <b>LINE 客服台</b>
+      <small>Webhook（填到 LINE Console）：${escapeHtml(webhook)}</small>
+    </div>
+    <a class="nav" href="/guide">接入教程</a>
   </header>
   <div class="wrap">${body}</div>
 </body>
@@ -285,7 +293,7 @@ function gatePage(req, res, error = "") {
             <input type="password" name="password" value="${escapeHtml(adminPassword === "change-me" ? "" : adminPassword)}" placeholder="管理密码" />
             <button class="line" type="submit">进入</button>
           </form>
-          <p class="muted">不要打开 /webhook，那是给 LINE 服务器用的。</p>
+          <p class="muted">不要打开 /webhook，那是给 LINE 服务器用的。<a href="/guide">查看接入自己官方账号的教程</a></p>
         </div>`,
     }),
   );
@@ -334,7 +342,7 @@ app.get(["/", "/inbox"], (req, res) => {
       origin,
       authed: true,
       body: `${addFriend}<div class="card"><h2 style="margin:0 0 8px">会话</h2>${items}</div>
-        <p class="muted"><a href="/app${q}">打开带自动刷新的工作台</a></p>`,
+        <p class="muted"><a href="/app${q}">打开带自动刷新的工作台</a> · <a href="/guide">接入自己的官方账号</a></p>`,
     }),
   );
 });

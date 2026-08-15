@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>接入自己的 LINE 官方账号</title>
+    <style>
+      :root {
+        --navy: #12233f;
+        --line: #06c755;
+        --gold: #c4a574;
+        --bg: #f3f4f6;
+        --border: #e5e7eb;
+        --muted: #64748b;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--navy);
+        line-height: 1.65;
+      }
+      header.top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 20px;
+        background: var(--navy);
+        color: #fff;
+      }
+      header.top b { font-size: 15px; }
+      header.top a {
+        color: #fff;
+        text-decoration: none;
+        border: 1px solid rgb(255 255 255 / 25%);
+        border-radius: 10px;
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      .page {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 880px);
+        gap: 24px;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+      }
+      nav.toc {
+        position: sticky;
+        top: 72px;
+        align-self: start;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        font-size: 13px;
+      }
+      nav.toc p { margin: 0 0 8px; font-weight: 700; }
+      nav.toc a {
+        display: block;
+        color: var(--navy);
+        text-decoration: none;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      nav.toc a:last-child { border-bottom: 0; }
+      nav.toc a:hover { color: #059669; }
+      article h1 { margin: 0 0 8px; font-size: 28px; }
+      article h2 {
+        margin: 32px 0 12px;
+        font-size: 20px;
+        padding-top: 8px;
+      }
+      .lead, .note, .muted { color: var(--muted); }
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin: 14px 0;
+      }
+      .note {
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        color: #9a3412;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th, td {
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        padding: 10px 8px;
+        vertical-align: top;
+      }
+      th { font-size: 12px; color: var(--muted); font-weight: 700; }
+      code, .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        background: #f8fafc;
+        padding: 1px 6px;
+        border-radius: 6px;
+      }
+      pre {
+        background: #12233f;
+        color: #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 16px;
+        overflow: auto;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      ol, ul { padding-left: 20px; }
+      .shot {
+        display: block;
+        margin: 14px 0;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+        text-decoration: none;
+        color: inherit;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .shot span {
+        display: block;
+        padding: 8px 12px;
+        font-size: 12px;
+        color: var(--muted);
+        background: #f8fafc;
+      }
+      .secret { color: #b91c1c; font-weight: 700; }
+      .faq dt { font-weight: 700; margin-top: 14px; }
+      .faq dd { margin: 6px 0 0; color: var(--muted); }
+      a.btn {
+        display: inline-block;
+        background: var(--line);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+      }
+      @media (max-width: 860px) {
+        .page { grid-template-columns: 1fr; }
+        nav.toc { position: static; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <b>接入自己的 LINE 官方账号</b>
+      <a href="/inbox">返回客服台</a>
+    </header>
+    <div class="page">
+      <nav class="toc">
+        <p>目录</p>
+        <a href="#keys">需要哪些密钥</a>
+        <a href="#s1">1. 启用 Messaging API</a>
+        <a href="#s2">2. 复制 Channel ID</a>
+        <a href="#s3">3. 复制 Channel secret</a>
+        <a href="#s4">4. 签发 Access token</a>
+        <a href="#s5">5. 填写 Webhook</a>
+        <a href="#s6">6. 改成 Bot 模式</a>
+        <a href="#s7">7. 填进客服台</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <article>
+        <h1>商家接入自己的 LINE 官方账号</h1>
+        <p class="lead">
+          平台默认可以用我们统一的一个官方号收全部会话。如果你希望客户加的是<strong>你自己的 LINE 官方账号</strong>，必须自己开通官方号，并把下面 3 个密钥填进客服台。
+        </p>
+        <p class="note">
+          LINE 没有「扫码把别人的官方号授权给 SaaS」这种官方能力。密钥只能从你自己的 LINE Developers Console 复制。下面截图是标注示意，图里的数字和 token 都是假的，不要照抄。
+        </p>
+
+        <h2 id="keys">要交给客服台的密钥</h2>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>填到我们系统</th>
+                <th>LINE 控制台名字</th>
+                <th>用来做什么</th>
+                <th>能不能公开</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>LINE_CHANNEL_ID</code></td>
+                <td>Channel ID</td>
+                <td>识别是哪一个官方号</td>
+                <td>相对不敏感</td>
+              </tr>
+              <tr>
+                <td><code>LINE_CHANNEL_SECRET</code></td>
+                <td>Channel secret</td>
+                <td>校验 Webhook 真的是 LINE 发来的</td>
+                <td class="secret">机密</td>
+              </tr>
+              <tr>
+                <td><code>LINE_CHANNEL_ACCESS_TOKEN</code></td>
+                <td>Channel access token（长期）</td>
+                <td>代你给客户回复消息</td>
+                <td class="secret">机密，泄露等于被盗号群发</td>
+              </tr>
+              <tr>
+                <td><code>LINE_OA_BASIC_ID</code></td>
+                <td>Bot basic ID，例如 @yourshop</td>
+                <td>客服台展示加好友 ID</td>
+                <td>本来就是给客户搜的</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>现在<strong>不需要</strong> LINE Login 的密钥、LIFF ID、个人 LINE 账号密码。那些是网站扫码登录用的，不是客服收消息用的。</p>
+        <p>你要在 LINE 控制台自己填的（不是密钥）：Webhook URL。平台会给你一条 <code>https://客服台域名/webhook</code>，必须是 HTTPS。</p>
+
+        <h2 id="s1">第 1 步：开通官方账号并启用 Messaging API</h2>
+        <div class="card">
+          <ol>
+            <li>用企业邮箱或 LINE 账号注册 <a href="https://manager.line.biz/" target="_blank" rel="noreferrer">LINE Official Account Manager</a>。</li>
+            <li>创建一个官方账号（显示名、头像、简介按你的店铺来）。</li>
+            <li>打开 <strong>Settings（设定）→ Messaging API</strong>，点 <strong>Enable Messaging API</strong>。</li>
+            <li>按提示选一个 Provider（提供商）。选完不能改，一个店铺用一个 Provider 即可。</li>
+          </ol>
+          <p>启用后，LINE 会自动创建一个 Messaging API 频道。以后不能在 Developers Console 里单独「新建 Messaging API 频道」，必须走这一步。</p>
+          <a class="shot" href="/guide-assets/line-key-01-oa-enable-messaging.jpg" target="_blank">
+            <img src="/guide-assets/line-key-01-oa-enable-messaging.jpg" alt="启用 Messaging API" />
+            <span>点图可放大。启用后会自动创建 Messaging API 频道。</span>
+          </a>
+          <p>然后打开 <a href="https://developers.line.biz/console/" target="_blank" rel="noreferrer">LINE Developers Console</a>，用同一账号登录，点进刚才的 Provider，应能看到这个频道。</p>
+        </div>
+
+        <h2 id="s2">第 2 步：复制 Channel ID</h2>
+        <div class="card">
+          <p>路径：<strong>频道 → Channel settings → Basic settings</strong></p>
+          <p>复制 <strong>Channel ID</strong>。这是一串数字，例如 <code>1234567890</code>。</p>
+          <a class="shot" href="/guide-assets/line-key-02-channel-id.jpg" target="_blank">
+            <img src="/guide-assets/line-key-02-channel-id.jpg" alt="复制 Channel ID" />
+            <span>复制 Channel ID，填到 LINE_CHANNEL_ID</span>
+          </a>
+        </div>
+
+        <h2 id="s3">第 3 步：复制 Channel secret</h2>
+        <div class="card">
+          <p>还在 Basic settings 同一页，找到 <strong>Channel secret</strong>。</p>
+          <ol>
+            <li>点 <strong>Show</strong> 显示完整内容。</li>
+            <li>点 <strong>Copy</strong> 复制。</li>
+            <li>不要发到微信、邮件群、GitHub、截图聊天。泄露后别人可以伪造 Webhook。</li>
+          </ol>
+          <a class="shot" href="/guide-assets/line-key-03-channel-secret.jpg" target="_blank">
+            <img src="/guide-assets/line-key-03-channel-secret.jpg" alt="复制 Channel secret" />
+            <span>复制 Channel secret，填到 LINE_CHANNEL_SECRET</span>
+          </a>
+        </div>
+
+        <h2 id="s4">第 4 步：签发并复制 Channel access token</h2>
+        <div class="card">
+          <p>路径：<strong>频道 → Messaging API 页签</strong></p>
+          <p>找到 Channel access token → <strong>Long-lived channel access token（长期 token）</strong>。</p>
+          <ol>
+            <li>若还没有，点 <strong>Issue</strong> 签发。</li>
+            <li>点 <strong>Copy</strong> 整段复制。</li>
+            <li>不要点 Reissue，除非旧 token 已经泄露。重新签发后旧 token 立刻失效，客服台会发不出消息。</li>
+          </ol>
+          <a class="shot" href="/guide-assets/line-key-04-access-token.jpg" target="_blank">
+            <img src="/guide-assets/line-key-04-access-token.jpg" alt="签发 Channel access token" />
+            <span>签发并复制长期 token，填到 LINE_CHANNEL_ACCESS_TOKEN</span>
+          </a>
+          <p>同一页还能看到 Bot basic ID（@ 开头）。可选填到 <code>LINE_OA_BASIC_ID</code>。</p>
+        </div>
+
+        <h2 id="s5">第 5 步：填写 Webhook（必须 HTTPS）</h2>
+        <div class="card">
+          <ol>
+            <li>Webhook URL 填平台给你的地址，例如 <code>https://你的客服台域名/webhook</code>。以后多商家时会是带店铺 ID 的专属地址。</li>
+            <li>点 <strong>Update</strong> 保存。</li>
+            <li>打开 <strong>Use webhook</strong>。</li>
+            <li>点 <strong>Verify</strong>，应显示 Success。</li>
+          </ol>
+          <a class="shot" href="/guide-assets/line-key-05-webhook.jpg" target="_blank">
+            <img src="/guide-assets/line-key-05-webhook.jpg" alt="填写 Webhook" />
+            <span>必须 https。不要用浏览器把 /webhook 当客服台打开。</span>
+          </a>
+        </div>
+
+        <h2 id="s6">第 6 步：回应模式改成 Bot</h2>
+        <div class="card">
+          <p>路径：<a href="https://manager.line.biz/" target="_blank" rel="noreferrer">LINE Official Account Manager</a> → Settings → Response settings</p>
+          <table>
+            <thead>
+              <tr><th>项目</th><th>应设为</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Response mode（回应模式）</td><td><strong>Bot</strong></td></tr>
+              <tr><td>Webhooks</td><td>Enabled（打开）</td></tr>
+              <tr><td>Auto-response（自动回应）</td><td>Disabled（关闭）</td></tr>
+              <tr><td>Greeting message（欢迎语）</td><td>建议先 Disabled，避免和客服台抢回复</td></tr>
+            </tbody>
+          </table>
+          <p>如果停在 Chat 模式，客户发的消息会进 LINE 后台聊天室，不一定进我们客服台。</p>
+          <a class="shot" href="/guide-assets/line-key-06-response-bot.jpg" target="_blank">
+            <img src="/guide-assets/line-key-06-response-bot.jpg" alt="回应模式改成 Bot" />
+            <span>回应模式改成 Bot，Webhook 打开，自动回应关掉</span>
+          </a>
+        </div>
+
+        <h2 id="s7">第 7 步：填进客服台并自测</h2>
+        <div class="card">
+          <p>把 3 个密钥写入客服台配置（现在是 <code>line-cs/.env</code>，以后会是商家后台表单）：</p>
+          <pre>LINE_CHANNEL_ID=1234567890
+LINE_CHANNEL_SECRET=你的_channel_secret
+LINE_CHANNEL_ACCESS_TOKEN=你的_长期_token
+LINE_OA_BASIC_ID=@yourshop</pre>
+          <ol>
+            <li>重启客服台。</li>
+            <li>用手机 LINE 搜 Basic ID，或扫 Developers Console 上的二维码，加上你自己的官方号。</li>
+            <li>发一句「你好」。</li>
+            <li>刷新客服台，左侧应出现会话；在里面回复，手机 LINE 应能收到。</li>
+          </ol>
+          <p class="note">Channel secret 和 Access token 只放服务器配置，不要提交 Git，不要发到聊天。怀疑泄露就在控制台 Reissue，然后立刻更新客服台。</p>
+        </div>
+
+        <h2 id="faq">常见问题</h2>
+        <div class="card faq">
+          <dl>
+            <dt>能不能扫一个码，把我的个人 LINE 接到客服台？</dt>
+            <dd>不能。客服收发必须走官方账号 + Messaging API。个人号云设备、扫电脑登录码属于非官方协议，我们不做。</dd>
+            <dt>客户会不会加错号？</dt>
+            <dd>会。客户加的是你填密钥的那个官方号。请把 @BasicID 和二维码发给客户。</dd>
+            <dt>LINE Login 的密钥要不要一起给？</dt>
+            <dd>现在不用。那是网站「用 LINE 登录」用的。只有以后要做「登录时弹加好友」才需要。</dd>
+            <dt>Webhook Verify 成功，但客服台还是没有消息？</dt>
+            <dd>检查第 6 步是不是还停在 Chat 模式，以及客户加的是不是这个官方号。</dd>
+          </dl>
+        </div>
+        <p><a class="btn" href="/inbox">返回客服台</a></p>
+      </article>
+    </div>
+  </body>
+</html>
